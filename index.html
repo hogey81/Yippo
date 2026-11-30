@@ -1914,8 +1914,9 @@ const WORLDS=[
   {id:5,name:"De Flamingo's",emoji:'🦩',pen:'De Flamingo-meren',color:'#ffc9de',release:'2026-11-13T18:00:00'},
   {id:6,name:"De Koala's",emoji:'🐨',pen:'De Eucalyptusbossen',color:'#ffd9a8',release:'2026-11-20T18:00:00'},
   {id:7,name:'De Dolfijnen',emoji:'🐬',pen:'De Dolfijnenbaai',color:'#bfe6ff',release:'2026-11-27T18:00:00'},
+  {id:8,name:'De IJsberen',emoji:'🐻‍❄️',pen:'Het Noordpoolgebied',color:'#d8ecff',release:'2026-12-04T18:00:00'},
 ];
-const COMING=[{name:'De IJsberen',emoji:'🐻‍❄️'},{name:'De Vlinders',emoji:'🦋'},{name:'De Bosdieren',emoji:'🦌'}];   // teasers voor wereld 3 en verder
+const COMING=[{name:'De Vlinders',emoji:'🦋'},{name:'De Bosdieren',emoji:'🦌'},{name:'De Boerderij',emoji:'🐄'}];   // teasers voor wereld 3 en verder
 const WORLD1=WORLDS[0];
 const worldOf=L=>Math.min(WORLDS.length,Math.max(1,Math.ceil(L/WORLD_SIZE)));
 const worldOpen=w=>{const W=WORLDS[w-1];return !!W&&(PREVIEW||!W.release||new Date()>=new Date(W.release))};
@@ -1983,6 +1984,14 @@ const ZOO=[
   {id:'w7-270', e:'🦀',n:'Strandkrab', lvl:270, fact:'De kleur van een strandkrab hangt af van het vervellen: jonge krabben zijn vaak groen en oudere rood.'},
   {id:'w7-275', e:'🦞',n:'Europese kreeft', lvl:275, fact:'Een Europese kreeft is in het wild blauwachtig en wordt pas rood als hij gekookt is.'},
   {id:'w7-280', e:'🦐',n:'Noordzeegarnaal', lvl:280, fact:'Een Noordzeegarnaal graaft zich in het zand en past zijn kleur aan de ondergrond aan.'},
+  {id:'w8-285', e:'🐻‍❄️',n:'IJsbeer', lvl:285, fact:'Een ijsbeer heeft een zwarte huid, en zijn vacht is doorzichtig en hol: hij lijkt alleen wit.'},
+  {id:'w8-290', e:'🦊',n:'Poolvos', lvl:290, fact:'Een poolvos heeft in de winter een dikke witte vacht en in de zomer een dunnere bruine.'},
+  {id:'w8-295', e:'🦌',n:'Rendier', lvl:295, fact:'Rendieren zijn de enige herten waarvan ook de vrouwtjes meestal een gewei krijgen.'},
+  {id:'w8-300', e:'🐺',n:'Poolwolf', lvl:300, fact:'Een poolwolf jaagt in een roedel op grote dieren zoals muskusossen.'},
+  {id:'w8-305', e:'🦉',n:'Sneeuwuil', lvl:305, fact:'Een sneeuwuil jaagt, anders dan de meeste uilen, vooral overdag, en eet het liefst lemmingen.'},
+  {id:'w8-310', e:'🐋',n:'Narwal', lvl:310, fact:'De slagtand van een narwal is eigenlijk een lange, spiraalvormige tand.'},
+  {id:'w8-315', e:'🐂',n:'Muskusos', lvl:315, fact:'Bij gevaar vormen muskusossen een kring met de kalfjes in het midden en de hoorns naar buiten.'},
+  {id:'w8-320', e:'🦭',n:'Walrus', lvl:320, fact:'Een walrus gebruikt zijn slagtanden om uit het water op het ijs te klimmen.'},
 ];
 const wOf=a=>+a.id[1];
 const FANTASY=[
@@ -2046,6 +2055,14 @@ const HAB={
  'w7-270':{t:["🏖️ Alle soorten kust", "🌊 Ondiep tot diep water"],r:"Kusten van Europa en Noord-Afrika",n:"",c:["Norway", "Sweden", "Denmark", "Germany", "Poland", "United Kingdom", "Ireland", "Netherlands", "Belgium", "France", "Spain", "Portugal", "Morocco"]},
  'w7-275':{t:["🌊 Noordelijke zeeën", "🔵 Blauw van kleur"],r:"Het noordoosten van de Atlantische Oceaan",n:"",c:["Norway", "United Kingdom", "Ireland", "France"]},
  'w7-280':{t:["🏖️ Zandige en modderige kust", "🌊 Ondiep water"],r:"Kusten van de Middellandse Zee tot Noorwegen",n:"",c:["Norway", "Denmark", "Germany", "Netherlands", "Belgium", "France", "United Kingdom", "Spain", "Italy"]},
+ 'w8-285':{t:["🍖 Vleeseter", "🧊 Poolijs"],r:"Het Noordpoolgebied van Canada, Alaska, Rusland, Noorwegen en Groenland",n:"",c:["Canada", "United States of America", "Russia", "Norway", "Greenland"],k:{"United States of America": [-170, 54, -140, 72]}},
+ 'w8-290':{t:["🌨️ Wisselende vacht", "🏔️ Toendra"],r:"De toendra van het hoge noorden",n:"",c:["Canada", "United States of America", "Greenland", "Iceland", "Norway", "Sweden", "Finland", "Russia"],k:{"United States of America": [-170, 54, -140, 72]}},
+ 'w8-295':{t:["🌲 Toendra en bos", "🦌 Gewei bij vrouwtjes"],r:"Het noorden van Europa, Azië en Noord-Amerika",n:"",c:["Norway", "Sweden", "Finland", "Russia", "Canada", "United States of America", "Greenland"],k:{"United States of America": [-170, 54, -140, 72]}},
+ 'w8-300':{t:["👪 Leeft in een roedel", "🧊 Het hoge noorden"],r:"Het hoge noorden van Canada en Groenland",n:"",c:["Canada", "Greenland"]},
+ 'w8-305':{t:["🐭 Eet lemmingen", "☀️ Jaagt overdag"],r:"De toendra van Noord-Amerika en Eurazië",n:"",c:["Canada", "United States of America", "Russia", "Norway", "Sweden", "Finland"],k:{"United States of America": [-170, 54, -140, 72]}},
+ 'w8-310':{t:["🦷 Slagtand", "🌊 Arctische zee"],r:"Arctische wateren bij Canada, Groenland en Rusland",n:"Dit dier leeft op en in het water, daarom is er geen landenkaart.",c:[],nomap:true},
+ 'w8-315':{t:["🐑 Zachte wol", "⭕ Verdedigt in een kring"],r:"Het noorden van Canada, Groenland en Alaska",n:"",c:["Canada", "Greenland", "United States of America"],k:{"United States of America": [-170, 54, -140, 72]}},
+ 'w8-320':{t:["🐚 Eet schelpdieren", "🧊 Ijs en kust"],r:"De kusten en het ijs van het Noordpoolgebied",n:"",c:["Canada", "Greenland", "Norway", "Russia", "United States of America"],k:{"United States of America": [-170, 54, -140, 72]}},
 };
 const ALL_ANIMALS=ZOO.concat(FANTASY);
 const zooTotal=()=>ZOO.filter(a=>worldOpen(wOf(a))).length+FANTASY.length;
@@ -2093,6 +2110,7 @@ const THEMES={
   5:{amp:100,phase:5.2,decor:['🦩','🌸','💧','🌿','🦢','🌊','🌸','🦩','💧','🌿','🦆','🌊']},
   6:{amp:100,phase:6.1,decor:['🐨','🌿','☀️','🦘','🌵','🌿','🐨','☀️','🦜','🌵','🌿','🦘']},
   7:{amp:100,phase:7.3,decor:['🐬','🌊','🐚','💧','🐳','🌊','🦀','💧','🐬','🌊','🐚','🐟']},
+  8:{amp:100,phase:8.2,decor:['🐻‍❄️','❄️','🧊','🦊','⛄','❄️','🦌','🧊','🦉','❄️','🐺','🌨️']},
   2:{amp:108,phase:1.3,decor:['🦙','🌼','🌷','🏔️','🦙','🌸','🪨','🦙','🌼','🌷','☁️','🦙'],bridges:[14,28]},
 };
 const mapX=(i,w)=>{const t=THEMES[w]||THEMES[1];return 210+t.amp*Math.sin((i-1)*.9+t.phase)};
@@ -2107,6 +2125,15 @@ function smoothPath(pts){
   return d;
 }
 function mapBackground(w,H){
+  if(w===8){
+    let h=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5e8d0"/><stop offset=".12" stop-color="#cfe9ff"/><stop offset=".5" stop-color="#e6f4ff"/><stop offset="1" stop-color="#bfe0f7"/></linearGradient>
+      <pattern id="cow" patternUnits="objectBoundingBox" width="1" height="1"><image href="icons/icon-192.png" width="58" height="58" preserveAspectRatio="xMidYMid slice"/></pattern></defs><rect width="${MAP_W}" height="${H}" fill="url(#mg)"/>`;
+    h+=`<path d="M0,0 L420,0 L420,70 C320,110 260,40 180,80 C100,120 50,60 0,90 Z" fill="#b99bff" opacity=".45"/><path d="M0,40 C90,10 160,70 250,30 C320,0 380,40 420,20 L420,0 L0,0 Z" fill="#6bf0b8" opacity=".5"/>`;
+    for(let y=240;y<H-100;y+=330)h+=`<ellipse cx="${(y*13)%260+80}" cy="${y}" rx="120" ry="26" fill="#ffffff" opacity=".7"/><ellipse cx="${(y*7)%300+60}" cy="${y+150}" rx="90" ry="20" fill="#ffffff" opacity=".6"/>`;
+    for(let y=330;y<H-100;y+=280)h+=`<path d="M${(y*5)%240+30} ${y} l22 -38 l22 38 Z" fill="#cfe6fb" stroke="#ffffff" stroke-width="3"/><path d="M${320-(y*3)%160} ${y+100} l16 -28 l16 28 Z" fill="#bfdcf5" stroke="#ffffff" stroke-width="3"/>`;
+    h+=`<path d="M0,${H-110} C100,${H-150} 200,${H-120} 300,${H-140} C360,${H-150} 400,${H-145} 420,${H-148} L420,${H} L0,${H} Z" fill="#ffffff"/>`;
+    return h;
+  }
   if(w===7){
     let h=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4f1ff"/><stop offset=".3" stop-color="#9fdcf2"/><stop offset=".7" stop-color="#4fb7de"/><stop offset="1" stop-color="#2a8fc4"/></linearGradient>
       <pattern id="cow" patternUnits="objectBoundingBox" width="1" height="1"><image href="icons/icon-192.png" width="58" height="58" preserveAspectRatio="xMidYMid slice"/></pattern></defs><rect width="${MAP_W}" height="${H}" fill="url(#mg)"/>`;
@@ -2163,6 +2190,7 @@ function mapBackground(w,H){
 }
 function mapRoad(w,pts){
   const road=smoothPath(pts);
+  if(w===8)return `<path d="${road}" fill="none" stroke="#5d93c4" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#eaf6ff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#9fc9ee" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(w===7)return `<path d="${road}" fill="none" stroke="#a9794a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#f1d8a3" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#ffffff" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>`;
   if(w===6)return `<path d="${road}" fill="none" stroke="#8a3f1c" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#d2693a" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#f2b27a" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(w===5)return `<path d="${road}" fill="none" stroke="#7a4a2a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#e8c79a" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#b98b5a" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
