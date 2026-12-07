@@ -1,6 +1,20 @@
 # Voorstel obstakel voor wereld 10 (De Bosdieren): de kooi
 
-Status: **voorstel, nog niet gebouwd.** Ik bouw het pas nadat je het hebt goedgekeurd. Wereld 9 (De Vlinders) is gewoon gebouwd met de bestaande regels.
+Status: **besluit: het blok (de boomstam) in plaats van de kooi.** De spelregel is gebouwd en klaar voor wereld 10; de wereld zelf (De Bosdieren, levels 361 tot 400) wordt volgende week gemaakt.
+
+## Het gekozen obstakel: de boomstam (blok dat twee keer geraakt moet worden)
+- Een **boomstam** (🪵) neemt een plek op het bord in en kan **niet verschoven** worden. Er zit geen dier in (dierenliefhebbers kunnen niet klagen).
+- Hij valt wel mee naar beneden als er onder hem iets wegvalt.
+- Elke ronde waarin er een dier naast hem wegvalt (rij, groep of ontploffing), krijgt hij **één klap**. Na twee klappen is hij weg. Een speciale ontploffing of de hamer die hem direct raakt, geeft ook één klap.
+- Eén boomstam krijgt per ronde maximaal één klap, ook als er meerdere dieren naast hem verdwijnen.
+- Nieuw doel: **"Breek N boomstammen"** (🪵 teller bovenin). In wereld 10 vervangt dit het ijsdoel in de levels van het ijs-type en komt het in level 361 (met 2 boomstammen) als eerste uitleg.
+- Boomstammen staan nooit in de bovenste twee rijen en nooit naast elkaar op het startbord; het bord heeft altijd een zet.
+- Uitleg bij level 361: "Een boomstam ligt in de weg. Je kunt hem niet verschuiven. Maak een rij of groep naast de boomstam. Na twee keer is hij weg!" (nl/en/es).
+
+Het voorstel hieronder (de kooi) is niet gekozen en blijft als achtergrond staan.
+
+---
+
 
 ## Wat is het?
 Sommige dieren op het bord zitten **in een kooi**. Een dier in een kooi kun je niet verschuiven. Je opent de kooi door er een rij naast te maken, en daarna moet je het dier nog één keer meenemen in een rij om het te redden. Het past bij het thema van het spel: je bevrijdt dieren.

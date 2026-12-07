@@ -97,6 +97,10 @@ body.land #game .tools{grid-column:3;grid-row:1/4;flex-direction:column;align-se
 .tile.born .t{animation:born .38s cubic-bezier(.3,1.7,.5,1)}
 @keyframes born{from{transform:scale(0)}}
 .t.sp{background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc300 55%,#e07a00)!important;box-shadow:0 0 14px 3px #ffe066,inset 0 -4px 0 #0003;animation:glow 1s ease-in-out infinite alternate}
+.t.blk{background:linear-gradient(#b5803f,#7a4a20)!important;box-shadow:inset 0 0 0 3px #5b3410,0 2px 0 rgba(0,0,0,.35)}
+.t.blk.b1{background-image:linear-gradient(115deg,transparent 44%,#2a1404 45%,#2a1404 51%,transparent 52%),linear-gradient(#c98f4a,#8a5524)!important}
+.t.blk.hit{animation:blkhit .3s}
+@keyframes blkhit{25%{transform:translateX(-4px) rotate(-4deg)}75%{transform:translateX(4px) rotate(4deg)}}
 .t.sp.unicorn{background:conic-gradient(#ff6b6b,#ffd93d,#6bcB77,#4d96ff,#c77dff,#ff6b6b)!important}
 @keyframes glow{to{box-shadow:0 0 22px 7px #fff3a0,inset 0 -4px 0 #0003}}
 .t.sp.lion::after{position:absolute;right:1px;bottom:-1px;font-size:calc(var(--cell)*.3);font-weight:900;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}
@@ -492,7 +496,14 @@ function levelDef(L){
   else if(k===3){ice=Math.min(13+Math.floor(2*wf),5+Math.floor(hard*.45));goals.push({kind:'ice',n:ice},{kind:'collect',type:pickT(),n:base-2});moves+=2}
   else if(k===4){const sk=SPECIAL_GOALS[Math.floor((L-4)/5)%SPECIAL_GOALS.length],sn=Math.min(6,3+Math.floor(hard/6));goals.push({kind:'special',s:sk,n:sk==='elephant'?Math.min(3,Math.max(2,sn-3)):Math.min(4,Math.max(2,sn-2))},{kind:'collect',type:pickT(),n:base-2});moves+=sk==='elephant'?3:2}
   else{ice=Math.min(12+Math.floor(2*wf),4+Math.floor(hard*.4));goals.push({kind:'score',n:Math.min(2800+Math.floor(300*wf),1500+L*50)},{kind:'ice',n:ice});moves+=3}
-  return {L,types,moves,goals,ice,seed:L*104729+1};
+  // Wereld 10 en verder (levels 361+): boomstammen die je twee keer moet raken, ter vervanging van het ijsdoel
+  let blocks=0;
+  if(L>=361&&(k===3||k===0||L===361)){
+    blocks=L===361?2:Math.min(8,3+Math.floor((L-361)/8));
+    for(let i=goals.length-1;i>=0;i--)if(goals[i].kind==='ice')goals.splice(i,1);
+    ice=0;goals.push({kind:'block',n:blocks});moves+=2;
+  }
+  return {L,types,moves,goals,ice,blocks,seed:L*104729+1};
 }
 // Het toernooi is een eigen spel, los van de Tijdrace. Nu nog 60 seconden; de spelregels staan hier op één plek zodat we ze later makkelijk kunnen vervangen.
 const TOUR_SECS=60;
@@ -518,12 +529,13 @@ function dailyDef(){
 let G=null, grid=[], ice=[], cell=44, uid=0, drag=null, hintT=null;
 const board=$('#board');
 
-function mkTile(t,s,dir){return {id:++uid,t:s?-1:t,s:s||null,dir:dir||null,r:0,c:0,used:false,el:null}}
+function mkTile(t,s,dir,blk){return {id:++uid,t:(s||blk)?-1:t,s:s||null,blk:blk||0,dir:dir||null,r:0,c:0,used:false,el:null}}   // blk: boomstam die je twee keer moet raken (levens)
 const T=(r,c)=>{const x=grid[r]&&grid[r][c];return x&&!x.s?x.t:-1};
 
 function look(tile){
   const inn=tile.el.firstChild;
-  if(tile.s){inn.className='t sp '+tile.s;inn.textContent=SPECIAL[tile.s];inn.style.background='';inn.dataset.dir=tile.dir||''}
+  if(tile.blk){inn.className='t blk b'+tile.blk;inn.textContent='🪵';inn.style.background='';inn.dataset.dir=''}
+  else if(tile.s){inn.className='t sp '+tile.s;inn.textContent=SPECIAL[tile.s];inn.style.background='';inn.dataset.dir=tile.dir||''}
   else{inn.className='t';inn.textContent=ANIMALS[tile.t].e;inn.style.background=ANIMALS[tile.t].c;inn.dataset.dir=''}
 }
 function place(tile,r,c){tile.r=r;tile.c=c;tile.el.style.transform=`translate(${c*cell}px,${r*cell}px)`}
@@ -599,7 +611,7 @@ function findMoves(){
   const normal=[],special=[];
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)for(const [dr,dc] of [[0,1],[1,0]]){
     const r2=r+dr,c2=c+dc;if(r2>=ROWS||c2>=COLS)continue;
-    const a=grid[r][c],b=grid[r2][c2];if(!a||!b)continue;
+    const a=grid[r][c],b=grid[r2][c2];if(!a||!b||a.blk||b.blk)continue;   // een boomstam kun je niet verschuiven
     const pa={r,c},pb={r:r2,c:c2};
     if(a.s||b.s){special.push({a:pa,b:pb});continue}
     swapG(pa,pb);const ok=findGroups().length>0;swapG(pa,pb);
@@ -719,13 +731,21 @@ async function clearSet(set,combo,spawns,nAct){
   let pts=0,nb=0;
   // ook bij twee gecombineerde speciale dieren (die zijn al 'gebruikt', dus niet meegeteld) klinkt de boem
   if(!nAct)[...set].forEach(k=>{const t=grid[Math.floor(k/COLS)][k%COLS];if(t&&t.s&&t.used)nAct++});
+  const hit=new Set();   // boomstammen die in deze ronde een klap krijgen (maximaal één per boomstam)
   set.forEach(k=>{
     const r=Math.floor(k/COLS),c=k%COLS,tile=grid[r][c];if(!tile)return;
+    if(tile.blk){hit.add(tile);return}
+    [[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr,dc])=>{const nt=grid[r+dr]&&grid[r+dr][c+dc];if(nt&&nt.blk&&!set.has((r+dr)*COLS+c+dc))hit.add(nt)});
     pts+=tile.s?30*combo:10*combo;
     if(!tile.s)G.collected[tile.t]=(G.collected[tile.t]||0)+1;
     if(ice[r][c]){ice[r][c]=0;G.iceNow--;const el=$('#ice'+r+'_'+c);if(el)el.remove();pts+=20}
     tile.el.classList.add('pop');if(nb++<12)burst(r,c,tile.s?'#ffe066':ANIMALS[tile.t].c);
     grid[r][c]=null;const el=tile.el;setTimeout(()=>el.remove(),200);
+  });
+  hit.forEach(b=>{
+    b.blk--;pts+=b.blk>0?10:30;
+    if(b.blk>0){look(b);const inn=b.el.firstChild;inn.classList.add('hit');setTimeout(()=>inn.classList.remove('hit'),320);sfx.special&&sfx.ui()}
+    else{b.el.classList.add('pop');burst(b.r,b.c,'#a8743d');grid[b.r][b.c]=null;const el=b.el;setTimeout(()=>el.remove(),200);G.blocksBroken=(G.blocksBroken||0)+1;sfx.born&&sfx.born()}
   });
   const chain=G.chainN||0;G.chainN=0;
   if(chain)pts+=chain*50*combo;   // elk speciaal dier dat door een ontploffing meeverdwijnt levert de 50 punten op die het waard is
@@ -787,10 +807,27 @@ function genBoard(gr){
     if(hasMove())return;
   }
 }
+// Boomstammen op het startbord zetten: nooit naast elkaar en nooit in de bovenste twee rijen; het bord houdt altijd een zet over
+function placeBlocks(n,gr){
+  if(!n)return;
+  for(let attempt=0;attempt<30;attempt++){
+    const saved=[];let left=n,guard=0;
+    while(left>0&&guard++<200){
+      const r=2+Math.floor(gr()*(ROWS-2)),c=Math.floor(gr()*COLS),old=grid[r][c];
+      if(!old||old.blk||[[1,0],[-1,0],[0,1],[0,-1]].some(([dr,dc])=>grid[r+dr]&&grid[r+dr][c+dc]&&grid[r+dr][c+dc].blk))continue;
+      saved.push([r,c,old]);grid[r][c]=mkTile(-1,null,null,2);left--;
+    }
+    if(left===0&&hasMove())return;
+    saved.forEach(([r,c,old])=>{grid[r][c]=old});   // geen zet meer: terugzetten en opnieuw proberen
+  }
+}
+function showBlockHelp(){
+  modal(`<h2>🪵 Een boomstam!</h2><p>Een boomstam ligt in de weg. Je kunt hem niet verschuiven.</p><p>Maak een rij of groep naast de boomstam. Na twee keer is hij weg!</p>`,[['Begrepen!','',()=>{}]]);
+}
 function startGame(def,mode){
   closeModal();
   G={mode,def,types:def.types,moves:def.moves,score:0,collected:{},specialsMade:0,made:{lion:0,elephant:0,dragon:0,unicorn:0},
-     iceNow:0,iceStart:0,busy:true,over:false,sel:null,hammerOn:false,hammers:2,shuffles:1,
+     iceNow:0,iceStart:0,blocksBroken:0,busy:true,over:false,sel:null,hammerOn:false,hammers:2,shuffles:1,
      rnd:(mode==='daily'||mode==='race'||mode==='tour'||mode==='brk')?mulberry32(def.seed^0x9e3779b9):Math.random};
   if(mode==='race'||mode==='tour'||mode==='brk'){G.time=def.secs;G.last=Date.now();const g=G;g.tmr=setInterval(()=>raceTick(g),200)}
   show('game');
@@ -801,6 +838,7 @@ function startGame(def,mode){
   let n=def.ice;
   while(n>0){const r=Math.floor(gr()*ROWS),c=Math.floor(gr()*COLS);if(!ice[r][c]){ice[r][c]=1;n--}}
   G.iceNow=G.iceStart=def.ice;
+  placeBlocks(def.blocks||0,gr);
   sizeBoard();
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)attach(grid[r][c],r,c,true);
   drawBgs();
@@ -822,12 +860,13 @@ function startGame(def,mode){
     poll();
   }
   if(!S.seenHelp&&mode==='level'&&def.L===1){S.seenHelp=true;save();showHelp()}
+  if(mode==='level'&&def.L===361&&!S.seenBlock){S.seenBlock=true;save();showBlockHelp()}
 }
 const startLevel=L=>startGame(levelDef(L),'level');
 
 /* ============ HUD ============ */
 function goalHave(g){
-  switch(g.kind){case'collect':return G.collected[g.type]||0;case'ice':return G.iceStart-G.iceNow;case'special':return g.s?G.made[g.s]:G.specialsMade;case'score':return G.score}
+  switch(g.kind){case'collect':return G.collected[g.type]||0;case'ice':return G.iceStart-G.iceNow;case'special':return g.s?G.made[g.s]:G.specialsMade;case'score':return G.score;case'block':return G.blocksBroken||0}
 }
 const goalsMet=()=>G.def.goals.every(g=>goalHave(g)>=g.n);
 // Past een rij pillen op een smalle telefoon of bij een groot lettertype: lettertype kleiner tot alles op één regel past
@@ -869,7 +908,7 @@ function hud0(){
   }
   $('#goals').innerHTML=G.def.goals.map(g=>{
     const h=Math.min(goalHave(g),g.n),done=h>=g.n;
-    const ic=g.kind==='collect'?ANIMALS[g.type].e:g.kind==='ice'?'🧊':g.kind==='special'?SPECIAL_EMOJI[g.s]||'🦁':'🎯';
+    const ic=g.kind==='collect'?ANIMALS[g.type].e:g.kind==='ice'?'🧊':g.kind==='block'?'🪵':g.kind==='special'?SPECIAL_EMOJI[g.s]||'🦁':'🎯';
     return `<span class="goal${done?' done':''}">${done?'✅':ic} ${fmt(h)}/${fmt(g.n)}</span>`;
   }).join('');
   const p=G.def.goals.reduce((a,g)=>a+Math.min(1,goalHave(g)/g.n),0)/G.def.goals.length;
@@ -894,6 +933,7 @@ board.addEventListener('pointerdown',e=>{
   const p=cellAt(e);if(!p)return;
   audio();clearHint();
   if(G.hammerOn){useHammer(p);return}
+  {const tp=grid[p.r][p.c];if(tp&&tp.blk){sfx.bad();toast('Een boomstam! Maak een rij ernaast om hem te breken.');return}}
   if(G.sel&&adj(G.sel,p)){const s=G.sel;setSel(null);doSwap(s,p);return}
   if(G.sel&&G.sel.r===p.r&&G.sel.c===p.c){
     const was=grid[p.r][p.c];setSel(null);
@@ -921,6 +961,7 @@ async function afterMove(initial,swapCells){
 }
 async function doSwap(a,b){
   if(G.busy||G.over)return;
+  const ta0=grid[a.r][a.c],tb0=grid[b.r][b.c];if(!ta0||!tb0||ta0.blk||tb0.blk){sfx.bad();return}   // een boomstam kun je niet verschuiven
   G.busy=true;clearHint();
   const ta=grid[a.r][a.c],tb=grid[b.r][b.c];
   swapG(a,b);place(ta,b.r,b.c);place(tb,a.r,a.c);sfx.swap();
@@ -961,7 +1002,7 @@ async function doShuffle(auto){
   }
   // fallback: re-roll all plain animals
   for(let attempt=0;attempt<500;attempt++){
-    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const t=grid[r][c];if(!t.s){t.t=Math.floor(gr()*G.types);look(t)}}
+    for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const t=grid[r][c];if(!t.s&&!t.blk){t.t=Math.floor(gr()*G.types);look(t)}}
     if(!findGroups().length&&hasMove())break;
   }
   await sleep(300);
@@ -1035,7 +1076,7 @@ function lose(){
   G.over=true;sfx.lose();
   const L=G.def.L;
   setTimeout(()=>modal(`<h2>😿 Net niet…</h2><p>Je hebt geen zetten meer.</p>
-    <p>${G.def.goals.map(g=>{const ic=g.kind==='collect'?ANIMALS[g.type].e:g.kind==='ice'?'🧊':g.kind==='special'?SPECIAL_EMOJI[g.s]||'🦁':'🎯';return `${ic} ${fmt(Math.min(goalHave(g),g.n))}/${fmt(g.n)}`}).join(' &nbsp; ')}</p>`,
+    <p>${G.def.goals.map(g=>{const ic=g.kind==='collect'?ANIMALS[g.type].e:g.kind==='ice'?'🧊':g.kind==='block'?'🪵':g.kind==='special'?SPECIAL_EMOJI[g.s]||'🦁':'🎯';return `${ic} ${fmt(Math.min(goalHave(g),g.n))}/${fmt(g.n)}`}).join(' &nbsp; ')}</p>`,
     [['↻ Opnieuw proberen','',()=>startLevel(L)],['Levels','dim',toLevels]]),500);
 }
 function finishDaily(){
