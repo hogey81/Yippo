@@ -7,7 +7,7 @@ Voeg toe: categorie **Apparaat- of andere ID's** (het pushtoken van de telefoon)
 - Verzameld of gedeeld: **Verzameld**. Het token gaat ook via Firebase Cloud Messaging van Google; Google verwerkt dat als dienstverlener in jouw opdracht. Controleer in de uitleg van Play of dat bij jou als "delen" geldt.
 - Kortstondig verwerkt: **Nee**
 - Vereist of optioneel: **Optioneel** (alleen als de speler meldingen aanzet; alleen volwassenen)
-- Doel: **App-functionaliteit**
+- Doel: **App-functionaliteit** en **Berichten van de ontwikkelaar** (Google noemt pushberichten daar zelf als voorbeeld)
 
 ## 2. Privacyverklaring (privacy.html): zinnen om toe te voegen
 **Nederlands:** "Als je als volwassene meldingen aanzet, bewaren we een technisch pushtoken van je telefoon, gekoppeld aan je account, om je een bericht te kunnen sturen als iemand in je league het dagrecord verbetert of als jouw wedstrijd in het toernooi klaarstaat. We sturen hooguit drie meldingen per dag en niet tussen 22:00 en 08:00. Je kunt meldingen op elk moment uitzetten in het menu (Account), dan verwijderen we het token. Kinderen krijgen geen meldingen. Voor het versturen gebruiken we Firebase Cloud Messaging van Google."

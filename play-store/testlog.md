@@ -27,3 +27,15 @@ Plan: minstens 12 testers (liefst 15 tot 20), dagelijks gebruik, korte vragenlij
 | 27 nov | Wereld 8 | | |
 | 30 nov | Controle halverwege | | |
 | 7 dec | Opnieuw aanvragen | | |
+
+## Ronde 3 (10 december tot ongeveer 24 december 2026)
+Tweede afwijzing op 10 december (opnieuw 14 dagen vanaf die datum). Plan: minstens 12 testers (liefst 20), dagelijks gebruik, vragenlijst per e-mail met aanvinkvakjes, echte feedback verwerken.
+
+| Datum | Wat | Aantal testers | Feedback / wat is verbeterd |
+|---|---|---|---|
+| 7 dec | Nieuwe hindernis (boomstam) voor wereld 10 klaargezet | | |
+| 12 dec | Pushmeldingen ingericht (Firebase, Supabase, geplande taken), privacytekst en Veiligheid van gegevens bijgewerkt | | |
+| 12 dec | Versie 1.0.7 (code 70) met meldingen en beoordelingsvraag ingediend in de gesloten test | | |
+| 17 dec | Controle halverwege | | |
+| 18 dec | Wereld 10 (De Bosdieren) | | |
+| 24 dec | Opnieuw aanvragen, alleen met eerlijke antwoorden uit dit logboek | | |
