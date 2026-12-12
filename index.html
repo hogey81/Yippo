@@ -2474,13 +2474,16 @@ addEventListener('resize',alignSide);
 const menuWorld={day:null,score:0,busy:false,t:0,medal:''},menuRace={day:null,score:0,busy:false,t:0,medal:''};
 const medalOf=(rows)=>{const i=(rows||[]).findIndex(x=>x.player_id===myId());return i>=0&&+rows[i].rank<=3&&+rows[i].score>0?['🥇','🥈','🥉'][+rows[i].rank-1]:''};   // medaille als je vandaag in de top 3 staat
 // Hele beginscherm op één scherm: past het niet (kleine telefoon of groot systeemlettertype), dan alles stapsgewijs verkleinen
+const MIN_Z=1;   // leesbaarheid gaat voor: nooit kleiner dan normaal, past het niet dan scrolt het menu
 function fitMenu2(){
   const m=$('#menu2');if(!m||!m.classList.contains('on'))return;
   const kids=[...m.children].filter(e=>!e.classList.contains('m2side')&&!e.classList.contains('m2desk'));
   const ds=$('#m2DailySub');if(ds&&ds.clientWidth>0)fitRow(ds,'.dchip');   // de drie labels op één regel
-  let z=1;const set=()=>kids.forEach(e=>{e.style.zoom=z<1?z:''});
+  // Breed scherm (bijvoorbeeld een Samsung met kleine schermzoom): eerst vergroten tot de kolom de breedte vult (maximaal 1,5x), daarna zo nodig verkleinen tot alles past
+  const desk=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  let z=desk?1:Math.max(1,Math.min(1.5,Math.floor((innerWidth-24)/380*100)/100));const set=()=>kids.forEach(e=>{e.style.zoom=z!==1?z:''});
   set();
-  while(m.scrollHeight>m.clientHeight+1&&z>.5){z=Math.round((z-.03)*100)/100;set()}
+  while(m.scrollHeight>m.clientHeight+1&&z>MIN_Z){z=Math.max(MIN_Z,Math.round((z-.03)*100)/100);set()}
 }
 addEventListener('resize',()=>{fitMenu2()});
 function renderMenu2(){
