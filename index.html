@@ -1872,7 +1872,7 @@ async function logout(){
    Alleen in de Android-app, alleen voor volwassen accounts die het zelf aanzetten, en uit tot Firebase en Supabase zijn ingericht (zie supabase/push-stappen.md). */
 // ---- Beoordeling vragen (officiële Google-pop-up) ----
 // Staat uit tot de eerste release is goedgekeurd en de app met de plug-in in de Play Store staat. Dan REVIEW_ENABLED op true.
-const REVIEW_ENABLED=false;
+const REVIEW_ENABLED=true;
 const REVIEW_LEVELS=[10,20,40],REVIEW_GAP_DAYS=30,REVIEW_MAX=1,REVIEW_MIN_DAYS=2;
 const reviewPlugin=()=>{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;return (C.Plugins&&C.Plugins.InAppReview)||(C.registerPlugin&&C.registerPlugin('InAppReview'))||null};
 function noteDay(){try{const d=today();S.days=S.days||[];if(S.days[S.days.length-1]!==d){S.days.push(d);if(S.days.length>60)S.days.shift();save()}}catch(e){}}
@@ -1887,7 +1887,7 @@ function askReview(L){
   S.review={n:((S.review||{}).n||0)+1,last:Date.now()};save();
   try{const p=reviewPlugin();p.requestReview&&p.requestReview().catch(()=>{})}catch(e){}
 }
-const PUSH_ENABLED=false;   // op true zetten als alles is ingericht
+const PUSH_ENABLED=true;   // op true zetten als alles is ingericht
 const pushPlugin=()=>{const C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return null;return (C.Plugins&&C.Plugins.PushNotifications)||(C.registerPlugin&&C.registerPlugin('PushNotifications'))||null};
 const pushAvailable=()=>PUSH_ENABLED&&online()&&S.age==='adult'&&!!S.auth&&!!pushPlugin();
 let pushWired=false;
