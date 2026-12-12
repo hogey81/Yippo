@@ -1931,11 +1931,11 @@ function accountDialog(){
   const nameBtn=S.age==='adult'?'✏️ Naam wijzigen':S.age==='child'?'🐾 Andere dierennaam':'✏️ Eigen naam kiezen';
   modal(`<h2>👤 Account</h2>
     <p>Jouw naam</p><div class="nickchip">${esc(prettyName(S.player.name||'(nog geen)'))}</div>
-    ${email?`<p>Ingelogd als<br><b>${esc(email)}</b></p><p><small>Je voortgang wordt bewaard. Op een nieuwe telefoon log je in met dit e-mailadres.</small></p>`
+    ${email?`<p>Ingelogd als<br><b>${esc(email)}</b></p><p><small>Je voortgang wordt bewaard. Op een nieuwe telefoon log je in met dit e-mailadres.</small></p>${pushAvailable()?`<p><small>${S.push?'Je krijgt meldingen bij een nieuw record in je league en als je toernooiwedstrijd klaarstaat. Tik op de knop hieronder om ze uit te zetten.':'Zet meldingen aan om te horen als iemand in je league een record verbreekt of je toernooiwedstrijd klaarstaat.'}</small></p>`:''}`
            :`<p>Je speelt als <b>gast</b></p>`}`,
     [[KIDSAFE?nameBtn:'✏️ Naam wijzigen',KIDSAFE?'':'dim',()=>KIDSAFE?nameDialog():askName(()=>{})],
      ...(email?[]:[['💾 Bewaar mijn voortgang','alt',()=>emailEntry(false)],['🔑 Ik heb al een account','dim',()=>emailEntry(true)]]),
-     ...(pushAvailable()?[[S.push?'🔕 Meldingen uit':'🔔 Meldingen aan','alt',()=>S.push?disablePush():enablePush()]]:[]),
+     ...(pushAvailable()?[[S.push?'🔔 Meldingen staan aan':'🔕 Meldingen staan uit',S.push?'alt':'dim',()=>S.push?disablePush():enablePush()]]:[]),
      ...(email?[['Uitloggen','dim',()=>modal('<h2>Uitloggen?</h2><p>Je voortgang blijft bewaard in je account.</p>',[['Ja, uitloggen','',logout],['Annuleren','dim',()=>{}]])]]:[]),
      ['🗑 Account verwijderen','dim',()=>modal(`<h2>Account verwijderen?</h2><p>Je naam, scores, leagues en voortgang worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt.</p>`,
         [['Ja, alles verwijderen','',async()=>{
