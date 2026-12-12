@@ -74,7 +74,8 @@ Deno.serve(async (req) => {
   if (!sa.client_email) return new Response("FCM_SERVICE_ACCOUNT ontbreekt", { status: 500 });
   const { hour, monday } = slot();
   // ?force=morning|evening|week om te testen (alleen met de service-sleutel in de Authorization-header, dus niet door spelers)
-  const force = new URL(req.url).searchParams.get("force");
+  const isService = req.headers.get("Authorization") === `Bearer ${Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")}`;
+  const force = isService ? new URL(req.url).searchParams.get("force") : null;   // de publieke anon-sleutel mag dit niet
   const mode = force || (hour === 8 ? (monday ? "week" : "morning") : hour === 18 ? "evening" : "");
   if (!mode) return new Response("geen meldmoment");
   if (!force && (hour >= 22 || hour < 8)) return new Response("stille uren");
