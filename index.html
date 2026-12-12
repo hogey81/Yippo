@@ -1908,6 +1908,7 @@ async function enablePush(){
     if(perm.receive!=='granted')perm=await P.requestPermissions();
     if(perm.receive!=='granted'){toast('Meldingen zijn niet toegestaan. Je kunt dit aanzetten in de instellingen van je telefoon.');return}
     try{await P.createChannel({id:'daily-record',name:'Daily record',description:'Daily record in your leagues',importance:3})}catch(e){}
+    try{await P.createChannel({id:'tournament',name:'Tournament',description:'Your tournament match',importance:3})}catch(e){}
     await P.register();toast('🔔 Meldingen staan aan');
   }catch(e){toast('Meldingen aanzetten is niet gelukt.')}
 }
