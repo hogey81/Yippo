@@ -17,7 +17,7 @@ type Msg = { title: string; body: string };
 const TEXT: Record<string, Record<string, (a: string, b: string) => Msg>> = {
   nl: {
     ready: (r, o) => ({ title: `🏆 Jouw ${r} staat klaar`, body: `Jij tegen ${o}. Je hebt tot 23:59.` }),
-    last: (r) => ({ title: `⏰ Laatste kans`, body: `Speel je ${r} vandaag nog, anders win je tegenstander.` }),
+    last: (r) => ({ title: `⏰ Laatste kans`, body: `Speel je ${r} vandaag nog, anders wint je tegenstander.` }),
     week: () => ({ title: `🏆 Nieuwe toernooiweek`, body: `Speel de kwalificatie: de beste 8 gaan door naar de kwartfinale.` }),
   },
   en: {
