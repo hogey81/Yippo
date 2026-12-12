@@ -58,8 +58,7 @@ Deno.serve(async () => {
     const outdated = !ids.length || age > 6 * 3600e3 || (top && top[0] && top[0].score > q.score);
     if (quiet && !outdated) continue;
     if (!outdated) {
-      const { data: devices } = await sb.from("yippo_devices").select("*").in("player_id", ids).neq("player_id", q.player_id)
-        .or(`last_push_day.is.null,last_push_day.neq.${q.day}`).limit(500);   // alleen leden van de league, maximaal één melding per telefoon per dag
+      const { data: devices } = await sb.from("yippo_devices").select("*").in("player_id", ids).neq("player_id", q.player_id).limit(500);   // alleen leden van de league; bij elk nieuw record een melding (geen daglimiet)
       for (const d of devices || []) {
         token = token || await accessToken();
         const m = (TEXT[d.lang] || TEXT.nl)(q.name, String(q.score).replace(/\B(?=(\d{3})+(?!\d))/g, d.lang === "en" ? "," : "."), q.league_name);
