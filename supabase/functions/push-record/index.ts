@@ -8,9 +8,9 @@ const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 const sa = JSON.parse(Deno.env.get("FCM_SERVICE_ACCOUNT") || "{}");
 
 const TEXT: Record<string, (n: string, s: string, l: string) => { title: string; body: string }> = {
-  nl: (n, s, l) => ({ title: `🏆 Nieuw dagrecord in ${l}`, body: `${n} heeft het dagrecord verbeterd: ${s} punten. Kan je het record verslaan?` }),
-  en: (n, s, l) => ({ title: `🏆 New daily record in ${l}`, body: `${n} beat the daily record: ${s} points. Can you beat them?` }),
-  es: (n, s, l) => ({ title: `🏆 Nuevo récord del día en ${l}`, body: `${n} ha mejorado el récord del día: ${s} puntos. ¿Puedes superarlo?` }),
+  nl: (n, s, l) => ({ title: `🏆 Nieuw dagrecord in ${l}`, body: `${n} heeft het dagrecord verbeterd: ${s} punten. Kan JIJ het record verslaan?` }),
+  en: (n, s, l) => ({ title: `🏆 New daily record in ${l}`, body: `${n} beat the daily record: ${s} points. Can YOU beat the record?` }),
+  es: (n, s, l) => ({ title: `🏆 Nuevo récord del día en ${l}`, body: `${n} ha mejorado el récord del día: ${s} puntos. ¿Puedes TÚ superar el récord?` }),
 };
 
 const b64url = (b: ArrayBuffer | string) =>
