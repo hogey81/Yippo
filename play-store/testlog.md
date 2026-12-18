@@ -36,6 +36,6 @@ Tweede afwijzing op 10 december (opnieuw 14 dagen vanaf die datum). Plan: minste
 | 7 dec | Nieuwe hindernis (boomstam) voor wereld 10 klaargezet | | |
 | 12 dec | Pushmeldingen ingericht (Firebase, Supabase, geplande taken), privacytekst en Veiligheid van gegevens bijgewerkt | | |
 | 12 dec | Versie 1.0.7 (code 70) met meldingen en beoordelingsvraag ingediend in de gesloten test | | |
-| 17 dec | Controle halverwege | | |
+| 17-18 dec | Controle halverwege; pushmeldingen gerepareerd | Dagrecord-melding kwam niet aan: cron stuurde geen sleutel (401) en het FCM-geheim was onvolledig. Opgelost: JWT-controle uit voor push-record, geheim opnieuw gevuld; de melding komt nu aan (tekst: "Kan JIJ het record verslaan?"). push-toernooi: cron krijgt de anon-sleutel, 200 OK. Testers en actieve spelers nog op te halen. | Toernooimelding nog te testen met een echte kwartfinale |
 | 18 dec | Wereld 10 (De Bosdieren) | | |
 | 24 dec | Opnieuw aanvragen, alleen met eerlijke antwoorden uit dit logboek | | |
