@@ -31,7 +31,7 @@ De namen van knoppen in Firebase, Supabase en GitHub kunnen iets afwijken van wa
 2. Beide: menu → Account → **🔔 Meldingen aan**, toestemming geven.
 3. Telefoon 1 speelt de dagelijkse puzzel (eerste score van de dag in de league telt niet als verbetering).
 4. Telefoon 2 speelt en haalt een **hogere** score. Telefoon 1 hoort binnen ongeveer 5 minuten een melding te krijgen ("🏆 Nieuw dagrecord in …").
-5. Let op: niet tussen 22:00 en 08:00 (Nederlandse tijd), en maximaal één melding per telefoon per dag.
+5. Let op: niet tussen 22:00 en 08:00 (Nederlandse tijd), en elke keer dat een ander lid een record verbreekt.
 
 ## Als iets niet werkt
 - Geen melding: kijk in Supabase onder Edge Functions → push-record → **Logs**.
