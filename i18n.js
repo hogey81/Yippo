@@ -2,6 +2,22 @@
    Rijen: [nederlands, engels, spaans]. "{}" is een invulplek (getal, naam, ...). */
 (function(){
 const ROWS=[
+["Dagelijks rad","Daily wheel","Rueda diaria"],
+["Draai en win een bonus!","Spin and win a bonus!","¡Gira y gana un bonus!"],
+["Morgen weer een draai","Another spin tomorrow","Mañana otra vuelta"],
+["Bonus klaar voor je volgende level","Bonus ready for your next level","Bonus listo para tu próximo nivel"],
+["Je hebt vandaag al gedraaid. Morgen kun je weer draaien!","You already spun today. You can spin again tomorrow!","Hoy ya has girado. ¡Mañana puedes volver a girar!"],
+["Je bonus staat klaar voor je volgende level.","Your bonus is ready for your next level.","Tu bonus está listo para tu próximo nivel."],
+["Draai één keer per dag aan het rad voor een bonus voor je volgende level.","Spin the wheel once a day for a bonus for your next level.","Gira la rueda una vez al día para un bonus en tu próximo nivel."],
+["Draaien!","Spin!","¡Girar!"],
+["Je wint:","You win:","Ganas:"],
+["Extra hamer","Extra hammer","Martillo extra"],
+["Extra schudden","Extra shuffle","Mezcla extra"],
+["3 extra zetten","3 extra moves","3 movimientos extra"],
+["Eenhoorn bij de start","Unicorn at the start","Unicornio al empezar"],
+["Staat klaar voor je volgende level.","Ready for your next level.","Listo para tu próximo nivel."],
+["Bonus gebruikt!","Bonus used!","¡Bonus usado!"],
+["Weer een reeks van 3 dagen! Je krijgt een eenhoorn mee voor je volgende level.","Another 3-day streak! You get a unicorn for your next level.","¡Otra racha de 3 días! Recibes un unicornio para tu próximo nivel."],
 ["Je voortgang staat nu alleen op dit toestel. Bewaar hem met je e-mailadres, dan raak je hem nooit meer kwijt.","Your progress is only stored on this device right now. Save it with your email address and you will never lose it.","Tu progreso solo está guardado en este dispositivo. Guárdalo con tu correo electrónico y nunca lo perderás."],
 ["Record {}","Record {}","Récord {}"],
 ["Jij {}","You {}","Tú {}"],

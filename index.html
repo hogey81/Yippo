@@ -225,6 +225,17 @@ body.land #game .tools{grid-column:3;grid-row:1/4;flex-direction:column;align-se
 #m2DailySub,#m2RaceSub,#m2TourSub{display:flex;gap:8px;width:100%}   /* chips verdelen de volle breedte van de knop */
 #m2DailySub .dchip,#m2RaceSub .dchip,#m2TourSub .dchip{flex:1 1 auto;margin:0 0 6px;text-align:center;white-space:nowrap}
 .m2race .s{margin-top:8px;white-space:nowrap}
+.m2spin{background:#ffd93d;color:#3a2a00;box-shadow:0 5px 0 #b8941a;padding-block:10px}
+.m2spin .t{font-size:19px}
+.m2spin .s{margin-top:6px;white-space:nowrap}
+.m2spin.ready{animation:spinpulse 2.4s ease-in-out infinite}
+@keyframes spinpulse{0%,100%{transform:none}50%{transform:scale(1.02)}}
+@media(prefers-reduced-motion:reduce){.m2spin.ready{animation:none}}
+.wheelbox{position:relative;width:220px;height:240px;margin:6px auto 0}
+.wptr{position:absolute;left:50%;top:0;transform:translateX(-50%);font-size:30px;line-height:1;z-index:2;color:#fff;text-shadow:0 2px 0 #0006}
+.wheel{position:absolute;left:10px;top:26px;width:200px;height:200px;border-radius:50%;border:5px solid #fff;box-shadow:0 4px 0 #0005;background:conic-gradient(#ff6b6b 0 90deg,#4d96ff 90deg 180deg,#6bcb77 180deg 270deg,#c77dff 270deg 360deg)}
+.wheel span{position:absolute;left:50%;top:50%;font-size:34px;line-height:1;transform:translate(-50%,-50%) rotate(var(--a)) translateY(-62px)}
+.prize{font-size:22px;font-weight:800;margin:4px 0}
 .dchip.rec{background:#ffd23f;color:#5a3a00}.dchip.me{background:#fff;color:#4b1d8f}.dchip.fire{background:#ff7a3d;color:#fff}
 .m2btn .s{display:block;font-weight:700;font-size:13px;margin-top:2px}
 .m2btn .side{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:32px}
@@ -305,6 +316,7 @@ table.help td:first-child{white-space:nowrap}
   <button class="m2btn m2daily" id="m2Daily"><span class="t calh">Dagelijkse puzzel</span><span class="s" id="m2DailySub"></span></button>
   <button class="m2btn m2race" id="m2Race"><span class="t">⏱ Tijdrace</span><span class="s" id="m2RaceSub"></span></button>
   <button class="m2btn m2tour" id="m2Tour"><span class="t">🏆 Toernooi</span><span class="s" id="m2TourSub"></span></button>
+  <button class="m2btn m2spin" id="m2Spin"><span class="t">🎡 Dagelijks rad</span><span class="s" id="m2SpinSub"></span></button>
   <button class="m2zoo" id="m2Zoo"><div class="scene" id="m2Scene"></div><div class="foot"><b>🏡 Bekijk je dierentuin</b><div class="bar2"><div><i id="m2ZooBar"></i></div><span id="m2ZooTxt"></span></div></div></button>
   <div class="m2row"><button class="m2btn" id="m2Board"><span class="t">🏅 Scorebord</span><span class="s" id="m2BoardSub">Wereldwijd</span></button><button class="m2btn" id="m2League"><span class="t">👨‍👩‍👧 Leagues</span><span class="s" id="m2LeagueSub">Met vrienden</span></button></div>
   <div class="m2links"><button class="linkbtn" id="m2Account">👤 Account</button><button class="linkbtn" id="m2Help">❓ Hoe werkt het?</button><button class="linkbtn" id="m2Sound">🔊 Geluid</button><button class="linkbtn" id="m2Lang"></button><button class="linkbtn" id="m2Privacy">🔒 Privacy</button><a class="linkbtn" id="m2Contact" href="mailto:info@hunting4cards.com?subject=Yippo" style="text-decoration:underline">✉️ Contact</a></div>
@@ -876,10 +888,21 @@ function startGame(def,mode){
   while(n>0){const r=Math.floor(gr()*ROWS),c=Math.floor(gr()*COLS);if(!ice[r][c]){ice[r][c]=1;n--}}
   G.iceNow=G.iceStart=def.ice;
   placeBlocks(def.blocks||0,gr);
+  let bonus=false;
+  if(mode==='level'){   // bonus van het rad of van een streak: alleen voor dit level
+    const g=gifts();
+    if(g.hammer){G.hammers+=g.hammer;bonus=true}
+    if(g.shuffle){G.shuffles+=g.shuffle;bonus=true}
+    if(g.moves){G.moves+=g.moves;bonus=true}
+    let u=Math.min(g.uni|0,2);
+    for(let k=0;u>0&&k<60;k++){const t=grid[Math.floor(Math.random()*ROWS)][Math.floor(Math.random()*COLS)];if(t&&!t.blk&&!t.s){t.s='unicorn';t.t=-1;u--;g.uni--;bonus=true}}
+    if(bonus){S.gifts={};save()}
+  }
   sizeBoard();
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)attach(grid[r][c],r,c,true);
   drawBgs();
   hud();G.busy=false;scheduleHint();
+  if(bonus)toast('🎁 Bonus gebruikt!');
   if(mode==='daily'&&online()){   // beste score van vandaag van iedereen: bij de start en daarna elke 20 seconden opnieuw ophalen
     const g=G,poll=()=>{
       if(G!==g||g.over)return;
@@ -1120,7 +1143,8 @@ function lose(){
 function finishDaily(){
   G.over=true;
   const date=G.def.date,prev=S.daily[date]||0,record=G.score>prev;
-  if(S.streak.last!==date){S.streak.count=S.streak.last===yesterday()?S.streak.count+1:1;S.streak.last=date}
+  let streakGift=false;
+  if(S.streak.last!==date){S.streak.count=S.streak.last===yesterday()?S.streak.count+1:1;S.streak.last=date;if(S.streak.count%3===0){const g=gifts();g.uni=(g.uni|0)+1;streakGift=true}}
   S.daily[date]=Math.max(prev,G.score);
   const fa=BETA?Object.keys(FANTASY_RULES).filter(id=>S.streak.count>=FANTASY_RULES[id]).map(awardAnimal).filter(Boolean):[];
   if(online()){ensurePlayer();S.pending={day:date,score:S.daily[date]}}
@@ -1133,7 +1157,7 @@ function finishDaily(){
       <div class="stars">⭐ ${fmt(score)}</div><p>punten in ${G.def.moves} zetten</p>
       <p>Beste van vandaag: <b>${fmt(S.daily[date])}</b></p>
       ${online()?'<p id="rankLine">🌍 Score versturen…</p>':''}
-      <p>🔥 Reeks: <b>${S.streak.count}</b> ${S.streak.count===1?'dag':'dagen'}</p>${fa.map(animalBlock).join('')}<p><small>Morgen staat er een nieuwe puzzel klaar. Kun jij vandaag nog meer punten halen?</small></p>`,
+      <p>🔥 Reeks: <b>${S.streak.count}</b> ${S.streak.count===1?'dag':'dagen'}</p>${streakGift?'<p>🦄 Weer een reeks van 3 dagen! Je krijgt een eenhoorn mee voor je volgende level.</p>':''}${fa.map(animalBlock).join('')}<p><small>Morgen staat er een nieuwe puzzel klaar. Kun jij vandaag nog meer punten halen?</small></p>`,
       [...(isGuest()?[['💾 Bewaar je voortgang','alt',()=>emailEntry(false)]]:[]),
        ...(online()?[['🏅 Scorebord',isGuest()?'':'alt',()=>openLB('world')]]:[]),
        ['📤 Delen','',async()=>{
@@ -2576,7 +2600,7 @@ function renderMenu2(){
    const rs=$('#m2RaceSub');if(rs&&rs.clientWidth>0)fitRow(rs,'.dchip');
    if(S.auth&&!menuRace.busy&&Date.now()-menuRace.t>8000){menuRace.t=Date.now();menuRace.busy=true;
     rpc('yippo_race_global',{p_day:today(),p_limit:3}).then(x=>{if(Array.isArray(x)&&x[0]&&typeof x[0].score==='number'){menuRace.day=today();menuRace.score=x[0].score;menuRace.medal=medalOf(x);renderMenu2()}}).catch(()=>{}).then(()=>{menuRace.busy=false})}}
-  setCal();$('#m2DailySub').innerHTML=(chip('rec',`🏆 Record ${fmt(top)}`)+chip('me',`${menuWorld.day===today()&&menuWorld.medal?menuWorld.medal+' ':'👤 '}Jij ${fmt(best||0)}`))+(st?chip('fire',`🔥 ${S.streak.count} ${S.streak.count===1?'dag':'dagen'}`):'');
+  spinSub();setCal();$('#m2DailySub').innerHTML=(chip('rec',`🏆 Record ${fmt(top)}`)+chip('me',`${menuWorld.day===today()&&menuWorld.medal?menuWorld.medal+' ':'👤 '}Jij ${fmt(best||0)}`))+(st?chip('fire',`🔥 ${S.streak.count} ${S.streak.count===1?'dag':'dagen'}`):'');
   if(S.auth&&!menuWorld.busy&&Date.now()-(menuWorld.t||0)>8000){   // elke keer dat het menu verschijnt het actuele dagrecord ophalen (niet vaker dan om de 8 seconden)
     menuWorld.t=Date.now();   // alleen met bestaand account: anders zou elk bezoek een nieuw gastaccount aanmaken
   menuWorld.busy=true;rpc('yippo_global',{p_day:today(),p_limit:3}).then(r=>{if(Array.isArray(r)&&r[0]&&typeof r[0].score==='number'){menuWorld.day=today();menuWorld.score=r[0].score;menuWorld.medal=medalOf(r);renderMenu2()}}).catch(()=>{}).then(()=>{menuWorld.busy=false})}
@@ -2598,6 +2622,7 @@ $('#m2Daily').onclick=()=>{sfx.ui();startGame(dailyDef(),'daily')};
 $('#m2Tour').onclick=()=>{sfx.ui();openTour()};
 $('#tourBack').onclick=toMenu;$('#tourCab').onclick=()=>{sfx.ui();openCab()};$('#cabBack').onclick=()=>{sfx.ui();openTour()};
 $('#m2Race').onclick=()=>{sfx.ui();startGame(raceDef(),'race')};
+$('#m2Spin').onclick=()=>{sfx.ui();openSpin()};
 $('#m2Zoo').onclick=()=>{sfx.ui();openZoo()};
 $('#m2Board').onclick=()=>{sfx.ui();openLB('world')};
 $('#m2League').onclick=()=>{sfx.ui();openLB('leagues')};
@@ -2607,6 +2632,36 @@ $('#m2Sound').onclick=()=>{S.sound=!S.sound;save();renderMenu2();sfx.ui()};
 $('#m2Login').onclick=()=>{sfx.ui();emailEntry(true)};
 
 /* ============ menus ============ */
+/* ============ dagelijks rad en bonussen ============ */
+// Bonussen (rad of streak) gelden alleen voor het eerstvolgende level, nooit in dagspel/tijdrace/toernooi (daar krijgt iedereen hetzelfde bord)
+const WHEEL=[{k:'hammer',e:'🔨',n:'Extra hamer',w:.30},{k:'shuffle',e:'🔀',n:'Extra schudden',w:.25},{k:'moves',e:'➕',n:'3 extra zetten',w:.30,q:3},{k:'uni',e:'🦄',n:'Eenhoorn bij de start',w:.15}];
+const gifts=()=>(S.gifts=S.gifts&&typeof S.gifts==='object'?S.gifts:{});
+const giftCount=()=>{const g=gifts();return(g.hammer|0)+(g.shuffle|0)+(g.moves|0)+(g.uni|0)};
+function spinSub(){const e=$('#m2SpinSub'),b=$('#m2Spin');if(!e)return;const done=S.spin===today();
+  e.textContent=done?(giftCount()?'Bonus klaar voor je volgende level':'Morgen weer een draai'):'Draai en win een bonus!';
+  b.classList.toggle('ready',!done)}
+function openSpin(){
+  if(S.spin===today()){
+    modal(`<h2>🎡 Dagelijks rad</h2><p>Je hebt vandaag al gedraaid. Morgen kun je weer draaien!</p>${giftCount()?'<p>Je bonus staat klaar voor je volgende level.</p>':''}`,[['Sluiten','',()=>{}]]);return}
+  modalRaw(`<h2>🎡 Dagelijks rad</h2><p>Draai één keer per dag aan het rad voor een bonus voor je volgende level.</p>
+    <div class="wheelbox"><div class="wptr">▼</div><div class="wheel" id="wheel">${WHEEL.map((w,i)=>`<span style="--a:${i*90+45}deg">${w.e}</span>`).join('')}</div></div>
+    <div id="spinRes"></div><div class="row"><button class="btn" id="spinGo">Draaien!</button></div>`);
+  $('#spinGo').onclick=()=>{
+    sfx.ui();$('#spinGo').disabled=true;
+    S.spin=today();
+    let x=Math.random(),i=0;for(;i<WHEEL.length-1;i++){x-=WHEEL[i].w;if(x<0)break}
+    const w=WHEEL[i],g=gifts();g[w.k]=(g[w.k]|0)+(w.q||1);save();
+    const wh=$('#wheel'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    wh.style.transition=calm?'none':'transform 3.2s cubic-bezier(.15,.8,.2,1)';
+    void wh.offsetWidth;wh.style.transform=`rotate(${360*5-(i*90+45)}deg)`;
+    setTimeout(()=>{
+      sfx.win();buzz([40,30,60]);
+      $('#spinRes').innerHTML=`<p>Je wint:</p><div class="prize">${w.e} ${w.n}</div><p><small>Staat klaar voor je volgende level.</small></p>`;
+      $('#spinGo').outerHTML='<button class="btn" id="spinClose">Sluiten</button>';
+      $('#spinClose').onclick=()=>{sfx.ui();closeModal();renderMenu2()};
+    },calm?100:3400);
+  };
+}
 function showHelp(){
   modal(`<h2>Zo speel je</h2>
   <p>Sleep een dier naar een buur (of tik er twee aan). Maak <b>3 of meer gelijke</b> dieren op een rij, dan verdwijnen ze!</p>
