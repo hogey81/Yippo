@@ -2021,8 +2021,9 @@ const WORLDS=[
   {id:8,name:'De IJsberen',emoji:'🐻‍❄️',pen:'Het Noordpoolgebied',color:'#d8ecff',release:'2026-12-04T18:00:00'},
   {id:9,name:'De Vlinders',emoji:'🦋',pen:'De Bloemenweide',color:'#f6d6ff',release:'2026-12-11T18:00:00'},
   {id:10,name:'De Bosdieren',emoji:'🦌',pen:'Het Bos',color:'#c8e0a8',release:'2026-12-18T18:00:00'},
+  {id:11,name:'De Boerderij',emoji:'🐄',pen:'De Boerderij',color:'#f3e3b0',release:'2026-12-25T18:00:00'},
 ];
-const COMING=[{name:'De Boerderij',emoji:'🐄'},{name:'De Vogels',emoji:'🐦'},{name:'De Woestijndieren',emoji:'🐫'}];   // teasers voor wereld 3 en verder
+const COMING=[{name:'De Vogels',emoji:'🐦'},{name:'De Woestijndieren',emoji:'🐫'},{name:'Het Regenwoud',emoji:'🌴'}];   // teasers voor wereld 3 en verder
 const WORLD1=WORLDS[0];
 const worldOf=L=>Math.min(WORLDS.length,Math.max(1,Math.ceil(L/WORLD_SIZE)));
 const worldOpen=w=>{const W=WORLDS[w-1];return !!W&&(PREVIEW||!W.release||new Date()>=new Date(W.release))};
@@ -2114,6 +2115,14 @@ const ZOO=[
   {id:'w10-390', e:'🦝',n:'Wasbeer', lvl:390, fact:'Een wasbeer heeft supergevoelige voorpoten waarmee hij zijn eten voelt, vaak in het water.'},
   {id:'w10-395', e:'🦌',n:'Edelhert', lvl:395, fact:'Een edelhert verliest elk jaar zijn gewei en krijgt in de lente een nieuw; in de herfst laten de mannetjes een luide brul horen.'},
   {id:'w10-400', e:'🐻',n:'Bruine beer', lvl:400, fact:'Een bruine beer heeft een betere neus dan een hond, en in het koude noorden slaapt hij in de winter wel zeven maanden.'},
+  {id:'w11-405', e:'🐄',n:'Koe', lvl:405, fact:'Alle koeien stammen af van wilde runderen, de oerossen. Mensen houden koeien al meer dan 10.000 jaar.'},
+  {id:'w11-410', e:'🐖',n:'Varken', lvl:410, fact:'Een varken stamt af van het wilde zwijn. Mensen begonnen ongeveer 9000 jaar geleden varkens te houden, onder andere in Turkije en China.'},
+  {id:'w11-415', e:'🐑',n:'Schaap', lvl:415, fact:'Een schaap heeft rechthoekige pupillen. Daardoor kan hij bijna helemaal rondom kijken en ziet hij roofdieren aankomen.'},
+  {id:'w11-420', e:'🐐',n:'Geit', lvl:420, fact:'Een geit heeft liggende pupillen en klimt heel goed op rotsen, want zijn wilde voorouders leefden in de bergen.'},
+  {id:'w11-425', e:'🐓',n:'Kip', lvl:425, fact:'Een kip stamt af van het rode junglehoen, een wilde vogel uit de bossen van Zuidoost-Azië.'},
+  {id:'w11-430', e:'🐎',n:'Paard', lvl:430, fact:'Paarden werden ongeveer 5500 jaar geleden voor het eerst getemd, door de Botai-mensen in het gebied dat nu Kazachstan heet.'},
+  {id:'w11-435', e:'🐇',n:'Konijn', lvl:435, fact:'Een konijn heeft tanden die zijn hele leven blijven groeien, daarom knaagt hij de hele dag.'},
+  {id:'w11-440', e:'🦃',n:'Kalkoen', lvl:440, fact:'Alle tamme kalkoenen stammen af van de wilde kalkoen uit Mexico. Mensen daar hielden ze al zo\'n 2000 jaar geleden.'},
 ];
 const wOf=a=>+a.id.slice(1,a.id.indexOf('-'));
 const FANTASY=[
@@ -2201,6 +2210,14 @@ const HAB={
  'w10-390':{t:["🖐️ Gevoelige voorpoten", "💧 Voelt in het water"],r:"Noord-Amerika",n:"",c:["Canada", "United States of America", "Mexico"],k:{"Mexico": [-118, 14, -86, 33]}},
  'w10-395':{t:["🦴 Nieuw gewei elk jaar", "📢 Brult in de herfst"],r:"Europa, West-Azië en delen van Noord-Afrika",n:"",c:["United Kingdom", "Netherlands", "Germany", "France", "Spain", "Italy", "Poland", "Sweden", "Norway", "Romania", "Turkey", "Morocco", "Algeria", "Iran"]},
  'w10-400':{t:["👃 Superneus", "😴 Lange winterslaap"],r:"Europa, Azië en Noord-Amerika",n:"",c:["Canada", "United States of America", "Russia", "Norway", "Sweden", "Finland", "Poland", "Romania", "Slovenia", "Croatia", "Spain", "Italy", "Japan", "China", "Mongolia"]},
+ 'w11-405':{t:["🥛 Geeft melk", "🌾 Eet gras"],r:"Getemd in Zuidwest-Azië, nu over de hele wereld",n:"",c:["Turkey", "Iraq", "Iran", "Syria"]},
+ 'w11-410':{t:["🐽 Slim dier", "🍽️ Eet bijna alles"],r:"Getemd in Turkije en China, nu over de hele wereld",n:"",c:["Turkey", "China"]},
+ 'w11-415':{t:["🧶 Geeft wol", "👀 Kijkt bijna rondom"],r:"Getemd in Zuidwest-Azië, nu over de hele wereld",n:"",c:["Turkey", "Iran", "Iraq", "Armenia"]},
+ 'w11-420':{t:["🧗 Goede klimmer", "🌿 Eet struiken en gras"],r:"Getemd in de bergen van Zuidwest-Azië",n:"",c:["Iran", "Iraq", "Turkey", "Armenia"]},
+ 'w11-425':{t:["🥚 Legt eieren", "🌴 Stamt af van het junglehoen"],r:"Zuidoost-Azië, nu over de hele wereld",n:"",c:["Thailand", "Vietnam", "Laos", "Cambodia", "Myanmar", "India", "Indonesia", "Malaysia", "China"]},
+ 'w11-430':{t:["🏇 Snelle loper", "🌾 Eet gras en hooi"],r:"Getemd in Centraal-Azië",n:"",c:["Kazakhstan"]},
+ 'w11-435':{t:["🦷 Tanden groeien altijd", "🥕 Eet planten"],r:"Spanje, Portugal en West-Frankrijk",n:"",c:["Spain", "Portugal", "France"]},
+ 'w11-440':{t:["🌎 Komt uit Amerika", "🌾 Eet zaden"],r:"Mexico en de zuidelijke Verenigde Staten",n:"",c:["Mexico", "United States of America"],k:{"Mexico": [-118, 14, -86, 33]}},
 };
 const ALL_ANIMALS=ZOO.concat(FANTASY);
 const zooTotal=()=>ZOO.filter(a=>worldOpen(wOf(a))).length+FANTASY.length;
@@ -2251,6 +2268,7 @@ const THEMES={
   8:{amp:100,phase:8.2,decor:['🐻‍❄️','❄️','🧊','🦊','⛄','❄️','🦌','🧊','🦉','❄️','🐺','🌨️']},
   9:{amp:100,phase:9.4,decor:['🦋','🌸','🌼','🐝','🌷','🦋','🐞','🌺','🌻','🦋','🐛','🌸']},
   10:{amp:100,phase:10.6,decor:['🌲','🍄','🦌','🍂','🌳','🐿️','🍁','🍄','🦉','🌲','🍂','🦔']},
+  11:{amp:100,phase:11.7,decor:['🌾','🐄','🚜','🐑','🌻','🐓','🏡','🐖','🌾','🐎','🥕','🐐']},
   2:{amp:108,phase:1.3,decor:['🦙','🌼','🌷','🏔️','🦙','🌸','🪨','🦙','🌼','🌷','☁️','🦙'],bridges:[14,28]},
 };
 const mapX=(i,w)=>{const t=THEMES[w]||THEMES[1];return 210+t.amp*Math.sin((i-1)*.9+t.phase)};
@@ -2265,6 +2283,19 @@ function smoothPath(pts){
   return d;
 }
 function mapBackground(w,H){
+  if(w===11){
+    let h=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9ff"/><stop offset=".25" stop-color="#fff1b8"/><stop offset=".6" stop-color="#cfe3a0"/><stop offset="1" stop-color="#9fcb6a"/></linearGradient>
+      <pattern id="cow" patternUnits="objectBoundingBox" width="1" height="1"><image href="icons/icon-192.png" width="58" height="58" preserveAspectRatio="xMidYMid slice"/></pattern></defs><rect width="${MAP_W}" height="${H}" fill="url(#mg)"/>`;
+    for(let y=200;y<H-100;y+=340)h+=`<ellipse cx="${(y*13)%260+80}" cy="${y}" rx="110" ry="22" fill="#ffffff" opacity=".55"/>`;
+    const bale=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="18" ry="14" fill="#e8c35a"/><ellipse cx="0" cy="0" rx="10" ry="7.5" fill="none" stroke="#c99a2e" stroke-width="2"/></g>`;
+    const barn=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-26" y="-22" width="52" height="38" fill="#c8392f"/><path d="M-30,-22 L0,-46 L30,-22 Z" fill="#9c2a22"/><rect x="-8" y="-4" width="16" height="20" fill="#f4e9d2"/><path d="M-8,-4 L8,16 M8,-4 L-8,16" stroke="#c8392f" stroke-width="2"/></g>`;
+    const fence=(x,y)=>`<g transform="translate(${x} ${y})" stroke="#9b6b3a" stroke-width="4" stroke-linecap="round"><path d="M0,-12 V10 M18,-12 V10 M36,-12 V10 M-4,-4 H40 M-4,4 H40"/></g>`;
+    for(let y=150;y<H-80;y+=300){h+=barn((y*7)%100+50,y);h+=bale(380-((y*3)%70),y+70)}
+    for(let y=250;y<H-100;y+=210){h+=fence((y*5)%80+10,y);h+=bale((y*9)%260+100,y+120)}
+    for(let y=330;y<H-100;y+=260){const x=(y*11)%300+60;h+=`<g transform="translate(${x} ${y})"><path d="M0,0 V-16" stroke="#3f7d2a" stroke-width="3"/><circle cx="0" cy="-20" r="9" fill="#ffd23f"/><circle cx="0" cy="-20" r="4" fill="#7a4a1c"/></g>`}
+    h+=`<path d="M0,${H-110} C100,${H-150} 200,${H-120} 300,${H-140} C360,${H-150} 400,${H-145} 420,${H-148} L420,${H} L0,${H} Z" fill="#7fb552"/>`;
+    return h;
+  }
   if(w===10){
     let h=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9efc8"/><stop offset=".4" stop-color="#b6dba0"/><stop offset=".75" stop-color="#8fc48a"/><stop offset="1" stop-color="#6aa56c"/></linearGradient>
       <pattern id="cow" patternUnits="objectBoundingBox" width="1" height="1"><image href="icons/icon-192.png" width="58" height="58" preserveAspectRatio="xMidYMid slice"/></pattern></defs><rect width="${MAP_W}" height="${H}" fill="url(#mg)"/>`;
@@ -2348,6 +2379,7 @@ function mapBackground(w,H){
 }
 function mapRoad(w,pts){
   const road=smoothPath(pts);
+  if(w===11)return `<path d="${road}" fill="none" stroke="#8a5a2a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#f3e0a8" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#d4a64a" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(w===10)return `<path d="${road}" fill="none" stroke="#5a3b1e" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#ead7b0" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#b98e55" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(w===9)return `<path d="${road}" fill="none" stroke="#b3548a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#ffe0ef" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#ff9ccb" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(w===8)return `<path d="${road}" fill="none" stroke="#5d93c4" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#eaf6ff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#9fc9ee" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
