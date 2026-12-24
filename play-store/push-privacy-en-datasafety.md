@@ -22,3 +22,7 @@ Voeg bij de lijst "Wie helpt ons daarbij?" toe: *Firebase Cloud Messaging (Googl
 - Firebase **Analytics blijft uit** (anders komt er een tracker bij en klopt "geen trackers" niet meer).
 - Alleen volwassen accounts kunnen een telefoon aanmelden (de server controleert dat).
 - De Play Store-vermelding noemt nu "no ads": dat blijft kloppen.
+
+## Speeltijd (toegevoegd 24 dec 2026)
+Het spel stuurt een anoniem totaal per dag (seconden en aantal bezoeken) naar onze eigen database, zonder account, naam, toestel of ID. Het kan niet aan een persoon worden gekoppeld.
+- Data safety: dit valt onder "App-activiteit" (App-interacties). Het is niet aan een gebruiker gekoppeld en wordt niet gedeeld. Controleer in Play Console (App-content, Veiligheid van gegevens) of je dit wilt aangeven en doe het eerlijk. Doel: Analyse.

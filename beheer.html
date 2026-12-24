@@ -46,6 +46,8 @@ svg text{fill:var(--mut);font-size:11px}
   <div class="chart" id="chartPlayers"></div>
   <h2>Nieuwe accounts per dag</h2>
   <div class="chart" id="chartNew"></div>
+  <h2>Speeltijd (alleen voor jou zichtbaar)</h2>
+  <div class="chart" id="ptBox"><p class="note">Laden…</p></div>
   <h2>Feedback van testers</h2>
   <div class="chart" id="fbBox"><p class="note">Laden…</p></div>
   <h2>Hoe ver zijn spelers? (per wereld)</h2>
@@ -147,12 +149,26 @@ function renderFeedback(f){
   h+='<p class="note">Vragenlijst: yippogame.com/feedback (anoniem, ook in het Engels en Spaans).</p>';
   $('fbBox').innerHTML=h;
 }
+function dur(sec){sec=Math.round(sec||0);var h=Math.floor(sec/3600),m=Math.round((sec%3600)/60);if(m===60){h++;m=0}return h>0?h+' u '+m+' min':m+' min'}
+function renderPlay(p){
+  var avg=p.total_sessions>0?p.total_seconds/p.total_sessions:0;
+  var h='<div class="grid">'+card2(dur(p.total_seconds),'in totaal gespeeld')+card2(dur(p.seconds_1d),'vandaag')+card2(dur(p.seconds_7d),'laatste 7 dagen')+card2(dur(p.seconds_30d),'laatste 30 dagen')+card2(fmt(p.total_sessions),'bezoeken in totaal')+card2(dur(avg),'gemiddeld per bezoek')+'</div>';
+  h+='<p class="note" style="margin:8px 0 4px">Minuten gespeeld per dag (laatste 30 dagen)</p><div id="ptChart"></div>';
+  h+='<p class="note">'+(p.since?'We meten sinds '+new Date(p.since).toLocaleDateString('nl-NL')+'. ':'Er is nog niets gemeten. ')+'Alleen tijd dat het scherm aan staat en er gespeeld wordt (na 90 seconden niets doen telt niet mee). Het is een totaal over alle spelers, niet per persoon.</p>';
+  $('ptBox').innerHTML=h;
+  var d=p.days||[];bars($('ptChart'),d.map(function(x){return Math.round(x.seconds/60)}),d.map(function(x){return x.day.slice(8,10)+'/'+x.day.slice(5,7)}),'var(--bar2)',function(v){return v+' min'});
+}
+function card2(t,l){return '<div class="card"><div class="n">'+t+'</div><div class="l">'+l+'</div></div>'}
+function loadPlay(){
+  api('/rest/v1/rpc/yippo_admin_playtime',{},token).then(renderPlay)
+   .catch(function(){$('ptBox').innerHTML='<p class="note">De speeltijd staat nog niet aan: voer supabase/speeltijd.sql uit in Supabase.</p>'});
+}
 function loadFeedback(){
   api('/rest/v1/rpc/yippo_admin_feedback',{},token).then(renderFeedback)
    .catch(function(){$('fbBox').innerHTML='<p class="note">De vragenlijst staat nog niet aan: voer supabase/feedback.sql uit in Supabase.</p>'});
 }
 function load(){
-  api('/rest/v1/rpc/yippo_admin_stats',{},token).then(function(d){$('login').hidden=true;$('dash').hidden=false;$('logout').hidden=false;$('refresh').hidden=false;render(d);loadFeedback()})
+  api('/rest/v1/rpc/yippo_admin_stats',{},token).then(function(d){$('login').hidden=true;$('dash').hidden=false;$('logout').hidden=false;$('refresh').hidden=false;render(d);loadFeedback();loadPlay()})
    .catch(function(e){
      showLogin();
      setMsg(/not_admin/.test(e.message)?'Geen toegang met dit account.':'Je sessie is verlopen. Log opnieuw in.');

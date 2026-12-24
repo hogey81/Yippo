@@ -2663,6 +2663,27 @@ $('#m2Help').onclick=()=>{sfx.ui();showHelp()};
 $('#m2Sound').onclick=()=>{S.sound=!S.sound;save();renderMenu2();sfx.ui()};
 $('#m2Login').onclick=()=>{sfx.ui();emailEntry(true)};
 
+/* ============ speeltijd (anoniem: alleen een totaal per dag, zonder account; zichtbaar in /beheer) ============ */
+const PT={acc:0,last:Date.now(),input:Date.now(),sent:false,idle:90000};
+try{PT.acc=+localStorage.getItem('dm_pt')||0}catch(e){}
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{PT.input=Date.now()},{passive:true,capture:true}));
+function ptSave(){try{localStorage.setItem('dm_pt',String(Math.round(PT.acc)))}catch(e){}}
+function ptFlush(){
+  if(LOCAL_TEST||!online())return;
+  const s=Math.min(Math.floor(PT.acc),600),n=PT.sent?0:1;
+  if(s<1&&!n)return;
+  PT.acc-=s;PT.sent=true;ptSave();
+  fetch(SB_URL+'/rest/v1/rpc/yippo_playtime_add',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_seconds:s,p_sessions:n})})
+    .then(r=>{if(!r.ok)throw 0}).catch(()=>{PT.acc+=s;if(n)PT.sent=false;ptSave()});
+}
+setInterval(()=>{
+  const now=Date.now(),dt=Math.min(now-PT.last,2000)/1000;PT.last=now;
+  if(!document.hidden&&now-PT.input<PT.idle)PT.acc+=dt;   // alleen tellen als het scherm aan staat en er iets gedaan wordt
+  if(PT.acc>=60)ptFlush();
+},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){ptSave();if(PT.acc>=5||!PT.sent)ptFlush()}});
+addEventListener('pagehide',()=>{ptSave();if(PT.acc>=5)ptFlush()});
+
 /* ============ menus ============ */
 /* ============ dagelijks rad en bonussen ============ */
 // Bonussen (rad of streak) gelden alleen voor het eerstvolgende level, nooit in dagspel/tijdrace/toernooi (daar krijgt iedereen hetzelfde bord)
