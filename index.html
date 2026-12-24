@@ -426,7 +426,7 @@ LANG=S.lang||(HAD_SAVE?'nl':(window.I18N?I18N.detect():'nl'));
 if(window.I18N)I18N.setLang(LANG);else LANG='nl';
 // Reservekopie van de beste voortgang op dit apparaat: komt de voortgang ooit lager uit (inloggen, wisselen van account), dan herstelt het spel hem vanzelf
 function backupProgress(){try{const b=JSON.parse(localStorage.getItem('dm_best')||'null');if(!b||S.unlocked>=b.unlocked)localStorage.setItem('dm_best',JSON.stringify({unlocked:S.unlocked,stars:S.stars,best:S.best,daily:S.daily,streak:S.streak,zoo:S.zoo,leagues:S.leagues}))}catch(e){}}
-function save(){try{localStorage.setItem('dm_save',JSON.stringify(S));backupProgress()}catch(e){}if(window.scheduleSync)scheduleSync()}
+function save(){try{localStorage.setItem('dm_save',JSON.stringify(S));backupProgress()}catch(e){}if(window.scheduleSync)scheduleSync();if(window.bootCheck)bootCheck()}
 // Nieuwe functies (kaart, dierentuin, wereldkaart, werelden) staan voor iedereen aan.
 // ?beta=1 is nu alleen nog een voorproefje: werelden die nog niet open zijn alvast spelen (?beta=0 zet het uit).
 const KIDSAFE=true;   // kinderveilige namen en leeftijdsvraag: aan voor iedereen
@@ -1713,8 +1713,13 @@ async function syncUp(){
   try{await rpc('yippo_save_progress',{p_data:progressData()})}catch(e){}
   syncing=false;
 }
+// Een gastaccount maken we pas als iemand echt speelt (level 6, een score, een league), niet bij elk bezoek: zo tellen robots en toevallige bezoekers niet mee
+const wantAccount=()=>!!(S.auth||S.unlocked>=6||Object.keys(S.daily||{}).length||Object.keys(S.race||{}).length||Object.keys(S.tour||{}).length||(S.leagues&&S.leagues.length));
+let bootAt=0;
+window.bootCheck=function(){if(booted||!online()||!wantAccount()||Date.now()-bootAt<30000)return;bootOnline()};
 async function bootOnline(){
-  if(!online())return;
+  if(!online()||!wantAccount())return;
+  bootAt=Date.now();
   try{
     const cloud=await rpc('yippo_load_progress');
     mergeProgress(cloud);
