@@ -46,8 +46,7 @@ nl:{t:'Yippo · Vragenlijst',intro:'Bedankt dat je Yippo test! Dit duurt ongevee
  ['issues','Wat was vervelend of ging fout?','c',[['none','Niets, alles werkte goed'],['confusing','Iets was onduidelijk'],['bug','Een fout of crash'],['hard','Te moeilijk'],['easy','Te makkelijk'],['slow','Traag of haperend'],['sound','Geluid of trillen'],['other','Iets anders']]],
  ['rating','Welk cijfer geef je Yippo? (1 = slecht, 10 = geweldig) *','n',[]],
  ['recommend','Zou je Yippo aanraden aan een vriend?','r',[['yes','Ja'],['maybe','Misschien'],['no','Nee']]],
- ['device','Op welk toestel speel je? (optioneel, bijvoorbeeld Samsung Galaxy A54, Android 14)','t',[]],
- ['remarks','Wil je nog iets kwijt? (optioneel)','a',[]]]},
+ ['remarks','Heb je nog andere feedback? (optioneel)','a',[]]]},
 en:{t:'Yippo · Feedback',intro:'Thanks for testing Yippo! This takes about 2 minutes. The form is anonymous: you do not need to give a name or email address.',send:'Send',
  note:'Please do not enter personal details. We only use your answers to improve Yippo.',need:'Please answer the questions marked with *.',err:'Sending failed. Please try again later.',thx:'Thank you!',thx2:'Your answers help make Yippo better.',
  q:[['freq','How often have you played Yippo in the past few days? *','r',[['daily','Every day'],['weekly','Several times a week'],['few','A few times'],['once','Once']]],
@@ -56,8 +55,7 @@ en:{t:'Yippo · Feedback',intro:'Thanks for testing Yippo! This takes about 2 mi
  ['issues','What was annoying or went wrong?','c',[['none','Nothing, it all worked well'],['confusing','Something was unclear'],['bug','A bug or crash'],['hard','Too hard'],['easy','Too easy'],['slow','Slow or laggy'],['sound','Sound or vibration'],['other','Something else']]],
  ['rating','What rating do you give Yippo? (1 = bad, 10 = great) *','n',[]],
  ['recommend','Would you recommend Yippo to a friend?','r',[['yes','Yes'],['maybe','Maybe'],['no','No']]],
- ['device','Which device do you play on? (optional, e.g. Samsung Galaxy A54, Android 14)','t',[]],
- ['remarks','Anything else you would like to tell us? (optional)','a',[]]]},
+ ['remarks','Do you have any other feedback? (optional)','a',[]]]},
 es:{t:'Yippo · Cuestionario',intro:'¡Gracias por probar Yippo! Lleva unos 2 minutos. El cuestionario es anónimo: no tienes que dar nombre ni correo electrónico.',send:'Enviar',
  note:'No escribas datos personales. Solo usamos tus respuestas para mejorar Yippo.',need:'Responde primero las preguntas marcadas con *.',err:'No se pudo enviar. Inténtalo de nuevo más tarde.',thx:'¡Gracias!',thx2:'Tus respuestas ayudan a mejorar Yippo.',
  q:[['freq','¿Con qué frecuencia has jugado a Yippo estos días? *','r',[['daily','Cada día'],['weekly','Varias veces a la semana'],['few','Unas pocas veces'],['once','Una vez']]],
@@ -66,8 +64,7 @@ es:{t:'Yippo · Cuestionario',intro:'¡Gracias por probar Yippo! Lleva unos 2 mi
  ['issues','¿Qué fue molesto o falló?','c',[['none','Nada, todo funcionó bien'],['confusing','Algo no estaba claro'],['bug','Un error o cierre inesperado'],['hard','Demasiado difícil'],['easy','Demasiado fácil'],['slow','Lento o con tirones'],['sound','Sonido o vibración'],['other','Otra cosa']]],
  ['rating','¿Qué nota le das a Yippo? (1 = mala, 10 = genial) *','n',[]],
  ['recommend','¿Recomendarías Yippo a un amigo?','r',[['yes','Sí'],['maybe','Quizás'],['no','No']]],
- ['device','¿En qué dispositivo juegas? (opcional, p. ej. Samsung Galaxy A54, Android 14)','t',[]],
- ['remarks','¿Quieres decirnos algo más? (opcional)','a',[]]]}};
+ ['remarks','¿Tienes algún otro comentario? (opcional)','a',[]]]}};
 var $=function(i){return document.getElementById(i)},L='nl',esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var qs=(location.search.match(/[?&]lang=(nl|en|es)/)||[])[1],nav=((navigator.language||'nl').slice(0,2));L=qs||(TX[nav]?nav:'nl');
 function build(){
@@ -93,7 +90,7 @@ $('f').addEventListener('submit',function(e){
   e.preventDefault();$('msg').textContent='';
   if($('hp').value){show();return}
   if(!val('freq')||!val('rating')){$('msg').textContent=TX[L].need;return}
-  var body={p_answers:{lang:L,freq:val('freq'),tried:many('tried'),liked:many('liked'),issues:many('issues'),rating:+val('rating'),recommend:val('recommend'),device:$('f').querySelector('[name=device]').value,remarks:$('f').querySelector('[name=remarks]').value}};
+  var body={p_answers:{lang:L,freq:val('freq'),tried:many('tried'),liked:many('liked'),issues:many('issues'),rating:+val('rating'),recommend:val('recommend'),remarks:$('f').querySelector('[name=remarks]').value}};
   $('send').disabled=true;
   fetch(SB_URL+'/rest/v1/rpc/yippo_feedback_submit',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)})
    .then(function(r){if(!r.ok)throw 0;show()}).catch(function(){$('msg').textContent=TX[L].err;$('send').disabled=false});
