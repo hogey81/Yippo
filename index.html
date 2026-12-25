@@ -2602,7 +2602,7 @@ addEventListener('resize',alignSide);
 const menuWorld={day:null,score:0,busy:false,t:0,medal:''},menuRace={day:null,score:0,busy:false,t:0,medal:''};
 const medalOf=(rows)=>{const i=(rows||[]).findIndex(x=>x.player_id===myId());return i>=0&&+rows[i].rank<=3&&+rows[i].score>0?['🥇','🥈','🥉'][+rows[i].rank-1]:''};   // medaille als je vandaag in de top 3 staat
 // Hele beginscherm op één scherm: past het niet (kleine telefoon of groot systeemlettertype), dan alles stapsgewijs verkleinen
-const MIN_Z=.62;   // het hele menu moet op één scherm passen (niet scrollen): alleen op een heel klein scherm wordt het zo klein
+const MIN_Z=1;   // leesbaarheid gaat voor: nooit kleiner dan normaal, past het niet dan scrolt het menu
 function fitMenu2(){
   const m=$('#menu2');if(!m||!m.classList.contains('on'))return;
   const kids=[...m.children].filter(e=>!e.classList.contains('m2side')&&!e.classList.contains('m2desk'));
