@@ -1583,7 +1583,7 @@ async function renderLB(){
 }
 const medal=r=>r===1?'🥇':r===2?'🥈':r===3?'🥉':r;
 async function renderWorld(body,tok){
-  const day=today(),rows=await rpc('yippo_global',{p_day:day,p_limit:50});
+  const day=today(),rows=await rpc('yippo_global',{p_day:day,p_limit:100});
   if(tok!==lbTok)return;
   const total=rows.length?+rows[0].total:0,me=myId();
   let h=`<div class="lbhead"><span class="calh" data-d="${new Date().getDate()}">Vandaag</span><small>${fmt(total)} ${total===1?'speler':'spelers'}</small></div>`;
@@ -1595,7 +1595,7 @@ async function renderWorld(body,tok){
 }
 async function renderRace(body,tok){
   const day=today();let rows;
-  try{rows=await rpc('yippo_race_global',{p_day:day,p_limit:50})}
+  try{rows=await rpc('yippo_race_global',{p_day:day,p_limit:100})}
   catch(e){if(/find the function|race_global/i.test(e.message||'')){if(tok===lbTok)body.innerHTML='<p class="muted">Het Tijdrace-scorebord komt binnenkort.</p>';return}throw e}
   if(tok!==lbTok)return;
   const total=rows.length?+rows[0].total:0,me=myId();
