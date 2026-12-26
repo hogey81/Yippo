@@ -1131,14 +1131,14 @@ function win(){
     [...(newA?[['🏡 Naar de dierentuin','alt',()=>openZoo()]]:[]),
      last?['🏆 Naar de kaart','',toLevels]:['Volgend level ▶','',()=>startLevel(L+1)],
      ...(isGuest()&&(L===5||L%10===0)?[['💾 Bewaar je voortgang','alt',()=>emailEntry(false)]]:[]),
-     ['↻ Opnieuw','dim',()=>startLevel(L)],['Levels','dim',toLevels]]),500);
+     ['↻ Opnieuw','dim',()=>startLevel(L)],['Levels','dim',toLevels],['🏠 Hoofdmenu','dim',toMenu]]),500);
 }
 function lose(){
   G.over=true;sfx.lose();
   const L=G.def.L;
   setTimeout(()=>modal(`<h2>😿 Net niet…</h2><p>Je hebt geen zetten meer.</p>
     <p>${G.def.goals.map(g=>{const ic=g.kind==='collect'?ANIMALS[g.type].e:g.kind==='ice'?'🧊':g.kind==='block'?'🪵':g.kind==='special'?SPECIAL_EMOJI[g.s]||'🦁':'🎯';return `${ic} ${fmt(Math.min(goalHave(g),g.n))}/${fmt(g.n)}`}).join(' &nbsp; ')}</p>`,
-    [['↻ Opnieuw proberen','',()=>startLevel(L)],['Levels','dim',toLevels]]),500);
+    [['↻ Opnieuw proberen','',()=>startLevel(L)],['Levels','dim',toLevels],['🏠 Hoofdmenu','dim',toMenu]]),500);
 }
 function finishDaily(){
   G.over=true;

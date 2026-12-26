@@ -452,6 +452,7 @@ const ROWS=[
 ["Net niet…","So close…","Casi…"],
 ["Je hebt geen zetten meer.","You're out of moves.","Te has quedado sin movimientos."],
 ["Opnieuw proberen","Try again","Intentar de nuevo"],
+["Hoofdmenu","Main menu","Menú principal"],
 ["{} punten in {} zetten","{} points in {} moves","{} puntos en {} movimientos"],
 ["punten in {} zetten","points in {} moves","puntos en {} movimientos"],
 ["Reeks: {} {}","Streak: {} {}","Racha: {} {}"],
