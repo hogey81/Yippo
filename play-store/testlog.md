@@ -42,3 +42,6 @@ Tweede afwijzing op 10 december (opnieuw 14 dagen vanaf die datum). Plan: minste
 | 25 dec | Wereld 11 (De Boerderij) | | |
 | 1 jan | Wereld 12 (De Vogels) | | |
 | 24 dec | Opnieuw aanvragen, alleen met eerlijke antwoorden uit dit logboek | | |
+
+## Productie-aanvraag 3 (28 dec 2026, 17:51)
+Ingediend. Antwoorden: 12 testers 14 dagen, vragenlijst 2 ingevuld (eigen gebruik), 2-4 spelers per dag met score, wijzigingen: vragenlijst, speeltijd, top-100, Hoofdmenu, wekelijkse wereld, account pas vanaf level 6. Status: wacht op Google (meestal binnen 7 dagen).
