@@ -40,4 +40,5 @@ Tweede afwijzing op 10 december (opnieuw 14 dagen vanaf die datum). Plan: minste
 | 18 dec | Wereld 10 (De Bosdieren) | | |
 | 21 dec | Meer eenhoorns, meer punten voor twee speciale dieren, dagelijks rad en streak-beloning | | |
 | 25 dec | Wereld 11 (De Boerderij) | | |
+| 1 jan | Wereld 12 (De Vogels) | | |
 | 24 dec | Opnieuw aanvragen, alleen met eerlijke antwoorden uit dit logboek | | |

@@ -2027,8 +2027,9 @@ const WORLDS=[
   {id:9,name:'De Vlinders',emoji:'🦋',pen:'De Bloemenweide',color:'#f6d6ff',release:'2026-12-11T18:00:00'},
   {id:10,name:'De Bosdieren',emoji:'🦌',pen:'Het Bos',color:'#c8e0a8',release:'2026-12-18T18:00:00'},
   {id:11,name:'De Boerderij',emoji:'🐄',pen:'De Boerderij',color:'#f3e3b0',release:'2026-12-25T18:00:00'},
+  {id:12,name:'De Vogels',emoji:'🐦',pen:'Het Vogelnest',color:'#cfe8f5',release:'2027-01-01T18:00:00'},
 ];
-const COMING=[{name:'De Vogels',emoji:'🐦'},{name:'De Woestijndieren',emoji:'🐫'},{name:'Het Regenwoud',emoji:'🌴'}];   // teasers voor wereld 3 en verder
+const COMING=[{name:'De Woestijndieren',emoji:'🐫'},{name:'Het Regenwoud',emoji:'🌴'},{name:'De Bergen',emoji:'🏔️'}];   // teasers voor wereld 3 en verder
 const WORLD1=WORLDS[0];
 const worldOf=L=>Math.min(WORLDS.length,Math.max(1,Math.ceil(L/WORLD_SIZE)));
 const worldOpen=w=>{const W=WORLDS[w-1];return !!W&&(PREVIEW||!W.release||new Date()>=new Date(W.release))};
@@ -2128,6 +2129,14 @@ const ZOO=[
   {id:'w11-430', e:'🐎',n:'Paard', lvl:430, fact:'Paarden werden ongeveer 5500 jaar geleden voor het eerst getemd, door de Botai-mensen in het gebied dat nu Kazachstan heet.'},
   {id:'w11-435', e:'🐇',n:'Konijn', lvl:435, fact:'Een konijn heeft tanden die zijn hele leven blijven groeien, daarom knaagt hij de hele dag.'},
   {id:'w11-440', e:'🦃',n:'Kalkoen', lvl:440, fact:'Alle tamme kalkoenen stammen af van de wilde kalkoen uit Mexico. Mensen daar hielden ze al zo\'n 2000 jaar geleden.'},
+  {id:'w12-445', e:'🐦',n:'Roodborst', lvl:445, fact:'Een roodborst verdedigt zijn stukje grond met zijn lied. In steden zingen sommige roodborsten zelfs \'s nachts, onder de straatlantaarns.'},
+  {id:'w12-450', e:'🦜',n:'Rode ara', lvl:450, fact:'Rode ara\'s komen samen bij rotswanden van klei en eten daar klei. Dat helpt waarschijnlijk tegen gifstoffen in hun eten.'},
+  {id:'w12-455', e:'🦚',n:'Pauw', lvl:455, fact:'De grote waaier van een pauwhaan is niet zijn staart, maar bestaat uit lange veren op zijn rug. Zijn echte staart zit eronder en houdt de waaier omhoog.'},
+  {id:'w12-460', e:'🕊️',n:'Rotsduif', lvl:460, fact:'De rotsduif is de wilde voorouder van de duif in de stad. Het is de oudste tamme vogel van de wereld en duiven brachten vroeger zelfs berichten rond.'},
+  {id:'w12-465', e:'🦅',n:'Slechtvalk', lvl:465, fact:'De slechtvalk is het snelste dier ter wereld. Als hij zich naar zijn prooi laat vallen, haalt hij ongeveer 300 kilometer per uur.'},
+  {id:'w12-470', e:'🦆',n:'Wilde eend', lvl:470, fact:'Alleen het vrouwtje van de wilde eend kwaakt echt. Haar kuikens kunnen al een paar uur na het uitkomen zwemmen.'},
+  {id:'w12-475', e:'🦉',n:'Oehoe', lvl:475, fact:'De oehoe is een van de grootste uilen ter wereld. Met zijn vleugels open is hij meer dan anderhalve meter breed.'},
+  {id:'w12-480', e:'🦢',n:'Zwarte zwaan', lvl:480, fact:'Een zwarte zwaan is bijna helemaal zwart, alleen zijn vleugelpunten zijn wit. Dat zie je vooral als hij vliegt.'},
 ];
 const wOf=a=>+a.id.slice(1,a.id.indexOf('-'));
 const FANTASY=[
@@ -2223,6 +2232,14 @@ const HAB={
  'w11-430':{t:["🏇 Snelle loper", "🌾 Eet gras en hooi"],r:"Getemd in Centraal-Azië",n:"",c:["Kazakhstan"]},
  'w11-435':{t:["🦷 Tanden groeien altijd", "🥕 Eet planten"],r:"Spanje, Portugal en West-Frankrijk",n:"",c:["Spain", "Portugal", "France"]},
  'w11-440':{t:["🌎 Komt uit Amerika", "🌾 Eet zaden"],r:"Mexico en de zuidelijke Verenigde Staten",n:"",c:["Mexico", "United States of America"],k:{"Mexico": [-118, 14, -86, 33]}},
+ 'w12-445':{t:["🎵 Zingt veel", "🪱 Eet wormen en insecten"],r:"Europa, West-Siberië en Noord-Afrika",n:"",c:["Netherlands", "Belgium", "Germany", "France", "Spain", "Portugal", "Italy", "United Kingdom", "Ireland", "Poland", "Denmark", "Sweden", "Norway", "Finland", "Ukraine", "Belarus", "Russia", "Morocco", "Algeria", "Tunisia"]},
+ 'w12-450':{t:["🌈 Rood, geel en blauw", "🌴 Leeft in de jungle"],r:"Zuid-Mexico, Midden-Amerika en het Amazonegebied",n:"",c:["Mexico", "Guatemala", "Belize", "Honduras", "Nicaragua", "Costa Rica", "Panama", "Colombia", "Venezuela", "Guyana", "Suriname", "Ecuador", "Peru", "Bolivia", "Brazil"],k:{"Mexico": [-97, 14, -87, 19], "Brazil": [-74, -13, -46, 5]}},
+ 'w12-455':{t:["👁️ Veren met oogvlekken", "💃 Danst voor het vrouwtje"],r:"India en Sri Lanka",n:"",c:["India", "Sri Lanka"]},
+ 'w12-460':{t:["🏙️ Stadsduif stamt van hem af", "📬 Vindt de weg naar huis"],r:"Europa, Noord-Afrika en Zuidwest-Azië",n:"",c:["Spain", "Portugal", "France", "Italy", "Greece", "United Kingdom", "Ireland", "Morocco", "Algeria", "Tunisia", "Libya", "Egypt", "Turkey", "Iran", "Iraq"]},
+ 'w12-465':{t:["⚡ Snelste dier ter wereld", "🦅 Roofvogel"],r:"Bijna overal ter wereld, van de poolstreek tot de tropen",n:"",c:["Netherlands", "United Kingdom", "Spain", "Norway", "Russia", "Canada", "United States of America", "Mexico", "Argentina", "India", "China", "Australia"]},
+ 'w12-470':{t:["💬 Alleen het vrouwtje kwaakt", "🏊 Zwemt vlak na het uitkomen"],r:"Noord-Amerika, Europa en Azië",n:"",c:["Netherlands", "Germany", "France", "United Kingdom", "Spain", "Italy", "Poland", "Sweden", "Norway", "Finland", "Russia", "Kazakhstan", "Mongolia", "China", "Japan", "Turkey", "Canada", "United States of America"]},
+ 'w12-475':{t:["🌙 Jaagt 's nachts", "🦉 Een van de grootste uilen"],r:"Europa, Azië en Noord-Afrika",n:"",c:["Spain", "France", "Germany", "Italy", "Greece", "Poland", "Romania", "Ukraine", "Belarus", "Sweden", "Norway", "Finland", "Russia", "Turkey", "Kazakhstan", "Mongolia", "China", "Morocco", "Algeria", "Tunisia"]},
+ 'w12-480':{t:["⚫ Bijna helemaal zwart", "💧 Eet waterplanten"],r:"Zuid-Australië en Tasmanië",n:"",c:["Australia"],k:{"Australia": [113, -39, 154, -26]}},
 };
 const ALL_ANIMALS=ZOO.concat(FANTASY);
 const zooTotal=()=>ZOO.filter(a=>worldOpen(wOf(a))).length+FANTASY.length;
@@ -2274,6 +2291,7 @@ const THEMES={
   9:{amp:100,phase:9.4,decor:['🦋','🌸','🌼','🐝','🌷','🦋','🐞','🌺','🌻','🦋','🐛','🌸']},
   10:{amp:100,phase:10.6,decor:['🌲','🍄','🦌','🍂','🌳','🐿️','🍁','🍄','🦉','🌲','🍂','🦔']},
   11:{amp:100,phase:11.7,decor:['🌾','🐄','🚜','🐑','🌻','🐓','🏡','🐖','🌾','🐎','🥕','🐐']},
+  12:{amp:100,phase:12.9,decor:['🐦','🥚','🌳','🦜','☁️','🦅','🌿','🦢','🪶','🦉','🌤️','🕊️']},
   2:{amp:108,phase:1.3,decor:['🦙','🌼','🌷','🏔️','🦙','🌸','🪨','🦙','🌼','🌷','☁️','🦙'],bridges:[14,28]},
 };
 const mapX=(i,w)=>{const t=THEMES[w]||THEMES[1];return 210+t.amp*Math.sin((i-1)*.9+t.phase)};
@@ -2288,6 +2306,19 @@ function smoothPath(pts){
   return d;
 }
 function mapBackground(w,H){
+  if(w===12){
+    let h=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dcff"/><stop offset=".3" stop-color="#d9f1ff"/><stop offset=".65" stop-color="#d4eec0"/><stop offset="1" stop-color="#8fcb7e"/></linearGradient>
+      <pattern id="cow" patternUnits="objectBoundingBox" width="1" height="1"><image href="icons/icon-192.png" width="58" height="58" preserveAspectRatio="xMidYMid slice"/></pattern></defs><rect width="${MAP_W}" height="${H}" fill="url(#mg)"/>`;
+    const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#ffffff" opacity=".8"><ellipse cx="0" cy="0" rx="42" ry="14"/><ellipse cx="-20" cy="-10" rx="22" ry="14"/><ellipse cx="14" cy="-14" rx="26" ry="16"/></g>`;
+    const bird=(x,y,c)=>`<path transform="translate(${x} ${y})" d="M-14,0 Q-7,-10 0,0 Q7,-10 14,0" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+    const tree=(x,y,sz)=>`<g transform="translate(${x} ${y}) scale(${sz})"><rect x="-4" y="0" width="8" height="20" fill="#7a5230"/><circle cx="0" cy="-10" r="24" fill="#4f9a4a"/><circle cx="-16" cy="2" r="16" fill="#5aa855"/><circle cx="16" cy="2" r="16" fill="#5aa855"/><ellipse cx="0" cy="-2" rx="9" ry="5" fill="#b98e55"/><circle cx="-3" cy="-3" r="2" fill="#fff6e0"/><circle cx="3" cy="-3" r="2" fill="#fff6e0"/></g>`;
+    for(let y=120;y<H-100;y+=230)h+=cloud((y*13)%300+60,y,1+(y%3)*.25);
+    for(let y=180;y<H-100;y+=170)h+=bird((y*7)%320+40,y,(y/170|0)%2?'#3b6aa0':'#5d4a8a');
+    for(let y=140;y<H-80;y+=190){h+=tree((y*7)%70+30,y,1+(y%3)*.1);h+=tree(400-((y*11)%70+20),y+95,1+(y%4)*.08)}
+    for(let y=300;y<H-100;y+=280){const x=(y*9)%300+60;h+=`<g transform="translate(${x} ${y}) rotate(${(y%5)*12-24})"><path d="M0,0 C-8,-14 -4,-30 0,-38 C6,-28 8,-12 0,0 Z" fill="#ff9ccb"/><path d="M0,0 V-34" stroke="#c0527f" stroke-width="1.5"/></g>`}
+    h+=`<path d="M0,${H-110} C100,${H-150} 200,${H-120} 300,${H-140} C360,${H-150} 400,${H-145} 420,${H-148} L420,${H} L0,${H} Z" fill="#7fbd6a"/>`;
+    return h;
+  }
   if(w===11){
     let h=`<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9ff"/><stop offset=".25" stop-color="#fff1b8"/><stop offset=".6" stop-color="#cfe3a0"/><stop offset="1" stop-color="#9fcb6a"/></linearGradient>
       <pattern id="cow" patternUnits="objectBoundingBox" width="1" height="1"><image href="icons/icon-192.png" width="58" height="58" preserveAspectRatio="xMidYMid slice"/></pattern></defs><rect width="${MAP_W}" height="${H}" fill="url(#mg)"/>`;
@@ -2384,6 +2415,7 @@ function mapBackground(w,H){
 }
 function mapRoad(w,pts){
   const road=smoothPath(pts);
+  if(w===12)return `<path d="${road}" fill="none" stroke="#5d86b3" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#f6f3ea" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#b8cde6" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(w===11)return `<path d="${road}" fill="none" stroke="#8a5a2a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#f3e0a8" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#d4a64a" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(w===10)return `<path d="${road}" fill="none" stroke="#5a3b1e" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#ead7b0" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#b98e55" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
   if(w===9)return `<path d="${road}" fill="none" stroke="#b3548a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#ffe0ef" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/><path d="${road}" fill="none" stroke="#ff9ccb" stroke-width="30" stroke-dasharray="5 9" stroke-linecap="round" stroke-linejoin="round"/>`;
