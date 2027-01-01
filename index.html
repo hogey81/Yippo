@@ -1589,7 +1589,7 @@ async function renderWorld(body,tok){
   let h=`<div class="lbhead"><span class="calh" data-d="${new Date().getDate()}">Vandaag</span><small>${fmt(total)} ${total===1?'speler':'spelers'}</small></div>`;
   if(!rows.length)h+='<p class="muted">Nog niemand vandaag. Wees de eerste!</p>';
   rows.forEach(r=>{h+=`<div class="lbrow${r.player_id===me?' me':''}"><span class="rk">${medal(+r.rank)}</span><span class="nm">${esc(prettyName(r.name))}</span><span class="sc">${fmt(+r.score)}</span></div>`});
-  if(S.daily[day]===undefined)h+='<div class="lbact"><button class="btn" id="lbPlay">▶ Speel de dagelijkse puzzel</button></div>';
+  h+='<div class="lbact"><button class="btn" id="lbPlay">▶ Speel de dagelijkse puzzel</button></div>';
   body.innerHTML=h;
   const b=$('#lbPlay');if(b)b.onclick=()=>{sfx.ui();startGame(dailyDef(),'daily')};
 }
